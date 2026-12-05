@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IELTS Academic — Practice Test (Estimated Band)</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f1f5f9; color: #1e293b; line-height: 1.55; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 16px; }
+  header { background: #1e3a5f; color: #fff; padding: 20px 16px; }
+  header .wrap { padding: 0; }
+  header h1 { margin: 0 0 4px; font-size: 1.5rem; }
+  header p { margin: 0; color: #cbd5e1; font-size: 0.95rem; }
+  .notice { background: #fef3c7; border: 1px solid #f59e0b; color: #78350f; border-radius: 8px; padding: 12px 14px; margin: 16px 0; font-size: 0.95rem; }
+  .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 20px; margin: 16px 0; }
+  h2 { color: #1e3a5f; margin-top: 0; }
+  h3 { color: #1e3a5f; margin-bottom: 6px; }
+  label { display: block; font-weight: 600; margin: 12px 0 4px; }
+  input[type="text"], input[type="email"], textarea, select { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 1rem; font-family: inherit; }
+  textarea { min-height: 180px; resize: vertical; }
+  .btn { display: inline-block; background: #1e3a5f; color: #fff; border: none; border-radius: 8px; padding: 12px 22px; font-size: 1rem; cursor: pointer; margin: 8px 8px 8px 0; }
+  .btn:hover { background: #274b78; }
+  .btn:disabled { background: #94a3b8; cursor: not-allowed; }
+  .btn.secondary { background: #64748b; }
+  .btn.small { padding: 7px 14px; font-size: 0.9rem; }
+  .timerbar { position: sticky; top: 0; z-index: 10; background: #1e3a5f; color: #fff; padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+  .timerbar .t { font-size: 1.25rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .timerbar .t.warn { color: #fbbf24; }
+  .q { border-top: 1px solid #e2e8f0; padding: 14px 0; }
+  .q .qn { font-weight: 700; color: #1e3a5f; }
+  .opts label { display: block; font-weight: 400; margin: 6px 0; cursor: pointer; }
+  .opts input { margin-right: 8px; }
+  .passage p { margin: 0 0 12px; }
+  .passage .plabel { font-weight: 700; color: #1e3a5f; }
+  .audio-box { background: #eff6ff; border: 1px solid #93c5fd; border-radius: 8px; padding: 14px; margin: 12px 0; }
+  .audio-box .status { font-size: 0.9rem; color: #475569; margin-top: 6px; }
+  .wordcount { font-size: 0.9rem; color: #475569; margin-top: 4px; }
+  .wordcount.low { color: #b91c1c; font-weight: 600; }
+  .speak-box { border: 1px solid #e2e8f0; border-radius: 8px; padding: 14px; margin: 12px 0; }
+  .speak-box .transcript { min-height: 90px; }
+  .rec-ind { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #dc2626; margin-right: 6px; vertical-align: middle; }
+  .score-table { width: 100%; border-collapse: collapse; margin: 12px 0; }
+  .score-table th, .score-table td { border: 1px solid #cbd5e1; padding: 8px 10px; text-align: left; }
+  .score-table th { background: #f1f5f9; }
+  .big-band { font-size: 2.6rem; font-weight: 800; color: #1e3a5f; }
+  .correct { color: #15803d; font-weight: 600; }
+  .wrong { color: #b91c1c; font-weight: 600; }
+  .review { font-size: 0.95rem; }
+  .review .row { border-top: 1px solid #e2e8f0; padding: 8px 0; }
+  .muted { color: #64748b; font-size: 0.9rem; }
+  .hidden { display: none !important; }
+  .chart-wrap { overflow-x: auto; }
+  details { margin: 12px 0; }
+  summary { cursor: pointer; font-weight: 600; color: #1e3a5f; }
+  .steps { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
+  .step { flex: 1; min-width: 120px; background: #e2e8f0; border-radius: 8px; padding: 10px; font-size: 0.9rem; text-align: center; }
+  .step.active { background: #1e3a5f; color: #fff; font-weight: 700; }
+  .step.done { background: #dcfce7; }
+  footer { text-align: center; color: #64748b; font-size: 0.85rem; padding: 24px 12px; }
+  @media (max-width: 600px) {
+    header h1 { font-size: 1.25rem; }
+    .card { padding: 14px; }
+    .big-band { font-size: 2rem; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>IELTS Academic &mdash; Practice Test</h1>
+    <p>Listening &middot; Reading &middot; Writing &middot; Speaking &mdash; full format, timed. Practice Test &mdash; estimated band only.</p>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- ============ START SCREEN ============ -->
+  <div id="screen-start">
+    <div class="notice"><strong>Practice Test &mdash; estimated band.</strong> This is a practice test, not an official IELTS test. Listening and Reading are scored automatically. Writing and Speaking answers are sent to your teacher, who gives the final score. IELTS is a registered trademark of the British Council, IDP and Cambridge University Press &amp; Assessment.</div>
+    <div class="card">
+      <h2>Before you start</h2>
+      <p>Enter your name and email. Your results and your Writing and Speaking answers will be sent to your teacher.</p>
+      <label for="student-name">Your full name</label>
+      <input type="text" id="student-name" placeholder="e.g. Sara Ahmed" autocomplete="name">
+      <label for="student-email">Your email</label>
+      <input type="email" id="student-email" placeholder="e.g. sara@example.com" autocomplete="email">
+      <p id="start-error" class="wrong hidden">Please enter your name and a valid email address.</p>
+      <h3>What the test includes</h3>
+      <div class="steps">
+        <div class="step"><strong>Listening</strong><br>30 minutes<br>40 questions</div>
+        <div class="step"><strong>Reading</strong><br>60 minutes<br>40 questions</div>
+        <div class="step"><strong>Writing</strong><br>60 minutes<br>2 tasks</div>
+        <div class="step"><strong>Speaking</strong><br>3 parts<br>recorded</div>
+      </div>
+      <ul>
+        <li><strong>Listening:</strong> you hear each recording once. You can pause, but you cannot replay a finished recording.</li>
+        <li><strong>Reading:</strong> 3 passages, 40 questions. Write no more than three words where the question says so.</li>
+        <li><strong>Writing:</strong> Task 1 (at least 150 words) and Task 2 (at least 250 words).</li>
+        <li><strong>Speaking:</strong> you need a microphone. Speak, and your words are transcribed. If the microphone does not work, you can type your answers instead.</li>
+      </ul>
+      <p class="muted">The practice Listening audio uses several voices, like the real IELTS. The real test also uses several accents.</p>
+      <button class="btn" id="btn-start">Start test</button>
+    </div>
+  </div>
+
+  <!-- ============ TEST SCREEN ============ -->
+  <div id="screen-test" class="hidden">
+    <div class="timerbar">
+      <span id="timer-section">Listening</span>
+      <span class="t" id="timer-display">30:00</span>
+      <span id="timer-note" class="muted" style="color:#cbd5e1"></span>
+    </div>
+    <div class="steps" id="step-indicator"></div>
+    <div id="section-body"></div>
+    <div id="section-nav" style="margin: 16px 0;"></div>
+  </div>
+
+  <!-- ============ RESULTS SCREEN ============ -->
+  <div id="screen-results" class="hidden">
+    <div class="notice"><strong>Practice Test &mdash; estimated band.</strong> Writing and Speaking bands below are estimates only. Your teacher will confirm your final Writing and Speaking scores after reading your answers.</div>
+    <div class="card" id="results-summary"></div>
+    <div class="card">
+      <h2>Send my results to my teacher</h2>
+      <p>Your scores, your Writing texts and your Speaking transcripts will be emailed to your teacher.</p>
+      <button class="btn" id="btn-send">Send my results to my teacher</button>
+      <span id="send-status" style="margin-left:10px;"></span>
+    </div>
+    <div class="card">
+      <h2>Answer review &mdash; Listening &amp; Reading</h2>
+      <div id="results-review"></div>
+    </div>
+    <div class="card">
+      <h2>Your Writing &amp; Speaking answers</h2>
+      <div id="results-ws"></div>
+      <button class="btn secondary" onclick="window.print()">Print / save as PDF</button>
+    </div>
+  </div>
+
+</div>
+<footer>
+  Practice Test &mdash; estimated band. Not an official IELTS test. IELTS is a registered trademark of the British Council, IDP and Cambridge University Press &amp; Assessment.
+</footer>
+
+<script>
+const DATA = {"listening": {"sections": [{"id": 1, "instructions": "Listen and answer Questions 1-10.", "questions": [{"accepted": ["Sarah Jenkins", "Jenkins"], "answer": "Sarah Jenkins", "number": 1, "prompt": "Name of caller: ............", "type": "form_completion"}, {"accepted": ["07834 521 906", "07834521906"], "answer": "07834 521 906", "number": 2, "prompt": "Phone number: ............", "type": "form_completion"}, {"accepted": ["14 March", "Saturday 14 March", "14th March"], "answer": "14 March", "number": 3, "prompt": "Date of booking: ............", "type": "form_completion"}, {"accepted": ["10.30 am", "10:30 am"], "answer": "10.30 am", "number": 4, "prompt": "Time of session: ............", "type": "form_completion"}, {"accepted": ["four", "4"], "answer": "four", "number": 5, "prompt": "Number of players: ............", "type": "form_completion"}, {"accepted": ["monthly", "monthly membership"], "answer": "monthly", "number": 6, "prompt": "Type of membership: ............", "type": "form_completion"}, {"answer": "B", "number": 7, "options": ["A To join a gym class", "B To book a badminton court", "C To cancel a membership", "D To hire sports equipment"], "prompt": "What is the main purpose of Sarah's call?", "type": "multiple_choice"}, {"answer": "B", "number": 8, "options": ["A A membership card", "B A confirmation and a map of the centre", "C A list of prices", "D A photo of Court 3"], "prompt": "What will the receptionist send Sarah by email?", "type": "multiple_choice"}, {"accepted": ["9 pm", "9pm"], "answer": "9 pm", "max_words": 3, "number": 9, "prompt": "What time does the centre close on Saturdays?", "type": "short_answer"}, {"accepted": ["photo ID", "some photo ID"], "answer": "photo ID", "max_words": 3, "number": 10, "prompt": "What must Sarah bring with her on Saturday?", "type": "short_answer"}], "script": [{"speaker": "Narrator", "text": "Section 1. You will hear a conversation between a woman and a receptionist at a leisure centre. First, you have some time to look at questions 1 to 10."}, {"speaker": "Man", "text": "Good morning, Riverside Leisure Centre. How can I help you today?"}, {"speaker": "Woman", "text": "Good morning. My name is Sarah Jenkins, and I would like to book a badminton court for this Saturday, please."}, {"speaker": "Man", "text": "Good morning, Sarah, and welcome to Riverside. Before we look at the booking, may I take a few details from you, please?"}, {"speaker": "Woman", "text": "Of course, please go ahead. What do you need to know?"}, {"speaker": "Man", "text": "First, could you spell your surname for me, please?"}, {"speaker": "Woman", "text": "Yes, certainly. It is J. E. N. K. I. N. S. Jenkins."}, {"speaker": "Man", "text": "Thank you, Sarah Jenkins. That is J. E. N. K. I. N. S. Now, what is the best phone number to reach you on?"}, {"speaker": "Woman", "text": "My mobile number is 07834 521 906. I always have my phone with me, so that is the best number."}, {"speaker": "Man", "text": "Thank you. Let me read that back to you: 07834 521 906. Is that correct?"}, {"speaker": "Woman", "text": "Yes, that is right, 07834 521 906."}, {"speaker": "Man", "text": "Lovely. This Saturday is Saturday 14 March. Is that the date you had in mind?"}, {"speaker": "Woman", "text": "Yes, Saturday 14 March is perfect for us. We would like to play in the morning, if possible."}, {"speaker": "Man", "text": "Let me check the morning for Saturday 14 March. Yes, we have a court free at 10.30 am. Would that suit you?"}, {"speaker": "Woman", "text": "Yes, 10.30 am is ideal for us. How long can we have the court for?"}, {"speaker": "Man", "text": "You can book the court for one hour, which is plenty for a good game with four players, and you can have a short break in the middle if you need one."}, {"speaker": "Woman", "text": "One hour will be enough for us. There will be four players in total, so two against two."}, {"speaker": "Man", "text": "Four players, noted. You will be on Court 3, which is near the main entrance, so it is easy to find when you arrive."}, {"speaker": "Woman", "text": "Court 3 sounds good. A friend at work told me about the centre. She plays here every week and said the courts are very good, so I decided to give it a try."}, {"speaker": "Man", "text": "That is lovely to hear. May I ask who you will be playing with on Saturday?"}, {"speaker": "Woman", "text": "I will be playing with three friends from my office. We decided to start playing badminton together to get some exercise and have some fun. None of us is very good yet, but we enjoy the game."}, {"speaker": "Man", "text": "That sounds like a wonderful plan. Badminton is a great way to keep fit and a very sociable game too. Now, are you already a member of the centre, Sarah?"}, {"speaker": "Woman", "text": "Not yet, but I would like to join. What kinds of membership do you offer?"}, {"speaker": "Man", "text": "We have two kinds of membership: a monthly membership and an annual membership. The monthly membership costs 25 pounds a month, and you can cancel at any time. The annual membership is paid once for the whole year, and it works out cheaper over twelve months, but you pay for the full year in advance."}, {"speaker": "Woman", "text": "I see. The monthly membership sounds best for me, because I do not want to pay for a whole year yet. So I would like the monthly membership, please."}, {"speaker": "Man", "text": "No problem at all. I will set up a monthly membership for you today. The court costs 12 pounds per hour for members, so that is 12 pounds for your session on Saturday."}, {"speaker": "Woman", "text": "That is good value. Do I pay now, or on Saturday when we arrive?"}, {"speaker": "Man", "text": "You can pay when you arrive on Saturday. Please bring some photo ID with you, so we can check your membership details at reception."}, {"speaker": "Woman", "text": "I will bring my driving licence. Is there anything else I need to know before Saturday?"}, {"speaker": "Man", "text": "When you arrive, please come to the main reception desk first and tell them your name and your booking time. They will show you the way to Court 3. There is plenty of parking at the front of the building, and it is free for members."}, {"speaker": "Woman", "text": "That is very helpful. What time does the centre close on Saturdays, just in case we stay for a drink afterwards?"}, {"speaker": "Man", "text": "We close at 9 pm on Saturdays, so you will have plenty of time after your game. There is a small cafe upstairs where you can buy a drink and something to eat."}, {"speaker": "Woman", "text": "That sounds perfect. Are there changing rooms and showers at the centre as well?"}, {"speaker": "Man", "text": "Yes, there are changing rooms and showers next to Court 3, and they are free for members to use. We also run a number of other activities during the week, such as swimming and fitness classes, although your booking on Saturday is just for the badminton court."}, {"speaker": "Woman", "text": "Thank you, that is good to know. My friends will be pleased to hear about the cafe and the changing rooms, and I hope we can come back and play again soon."}, {"speaker": "Man", "text": "I am sure you will have a wonderful time, Sarah. Before we finish, let me read the booking back to you. You are Sarah Jenkins, your phone number is 07834 521 906, and you have booked a badminton court for Saturday 14 March at 10.30 am, for four players, on Court 3, with a monthly membership. Is that all correct?"}, {"speaker": "Woman", "text": "Yes, that is all correct. Thank you for reading it back to me."}, {"speaker": "Woman", "text": "Thank you. Will you send me anything to confirm the booking?"}, {"speaker": "Man", "text": "Yes, I will send a confirmation email with a map of the centre, so you can find Court 3 easily and see where to park. It will also have the details of your booking, so please keep it safe."}, {"speaker": "Woman", "text": "That is very helpful. Thank you very much for your help this morning. You have answered all my questions."}, {"speaker": "Man", "text": "You are welcome, Sarah. We look forward to seeing you and your friends on Saturday 14 March at 10.30 am. Goodbye for now."}, {"speaker": "Woman", "text": "Goodbye, and thank you again."}], "title": "Everyday conversation"}, {"id": 2, "instructions": "Listen and answer Questions 11-20.", "questions": [{"answer": "B", "number": 11, "options": ["A 8 am", "B 9 am", "C 10 am", "D 11 am"], "prompt": "What time do the gardens open?", "type": "multiple_choice"}, {"answer": "B", "number": 12, "options": ["A To grow food for the town", "B To provide a quiet place to walk, relax and learn about plants", "C To train new gardeners", "D To protect rare animals"], "prompt": "Why were the gardens created?", "type": "multiple_choice"}, {"answer": "A", "number": 13, "options": ["A In the north-east corner", "B On the west side", "C In the centre", "D In the south-east corner"], "prompt": "Where is the cafe? A In the north-east corner B On the west side C In the centre D In the south-east corner", "type": "matching"}, {"answer": "B", "number": 14, "options": ["A In the north-east corner", "B On the west side", "C In the centre", "D In the south-east corner"], "prompt": "Where is the sculpture garden? A In the north-east corner B On the west side C In the centre D In the south-east corner", "type": "matching"}, {"answer": "D", "number": 15, "options": ["A In the north-east corner", "B On the west side", "C In the centre", "D In the south-east corner"], "prompt": "Where is the playground? A In the north-east corner B On the west side C In the centre D In the south-east corner", "type": "matching"}, {"answer": "C", "number": 16, "options": ["A In the north-east corner", "B On the west side", "C In the centre", "D In the south-east corner"], "prompt": "Where is the glasshouse? A In the north-east corner B On the west side C In the centre D In the south-east corner", "type": "matching"}, {"accepted": ["45 minutes"], "answer": "45 minutes", "max_words": 3, "number": 17, "prompt": "How long does the guided tour last?", "type": "short_answer"}, {"accepted": ["pick the flowers"], "answer": "pick the flowers", "max_words": 3, "number": 18, "prompt": "What must visitors not do in the gardens?", "type": "short_answer"}, {"answer": "B", "number": 19, "options": ["A Lunch in the cafe", "B A free guidebook", "C A ride around the gardens", "D Seeds from the gift shop"], "prompt": "What is included in the price of a ticket?", "type": "multiple_choice"}, {"accepted": ["3 pm", "3pm"], "answer": "3 pm", "max_words": 3, "number": 20, "prompt": "What time does the last guided tour start?", "type": "short_answer"}], "script": [{"speaker": "Narrator", "text": "Section 2. You will hear a guide welcoming visitors to a botanical garden. First, you have some time to look at questions 11 to 16."}, {"speaker": "Guide", "text": "Good morning, everyone, and welcome to Hillcrest Botanical Gardens. My name is Tom, and I will be your guide today. Before we start, let me give you a little information about the gardens and our tour. The gardens open at 9 am every day, including weekends. The gardens were created to provide a quiet place to walk, relax and learn about plants. They were created in 1920 by a local doctor, Dr Hillcrest, who loved plants and wanted to share that love with the people of the town. At that time, this land was an open field on the edge of the town, with only a few old trees and a small stream. Dr Hillcrest bought the land with his own money and began to plant trees and flowers from many different countries. He brought back seeds and young plants from his travels abroad. In the first year, he planted more than two hundred trees, and many of them are still standing today. You will see some of them on our walk, including the great oak near the south gate."}, {"speaker": "Guide", "text": "After Dr Hillcrest died, the town council bought the gardens and opened them to the public, and they have been open ever since. Today there are more than 5,000 different plants here, from every part of the world, and the gardens are looked after by a team of 20 gardeners. Our gardeners work all year round, in all weathers. In spring, they plant thousands of new flowers and prepare the beds for the summer. In summer, they water the plants early in the morning, cut the grass, and cut back the plants that grow too fast. In autumn, they collect seeds, plant bulbs for the following spring, and cover the most delicate plants to keep them safe from the cold. In winter, they prune the trees and repair the paths and fences. The gardens change with the seasons, so there is always something new to see. In spring, the gardens are full of colour, with tulips, daffodils and cherry blossom. In summer, the roses are at their best, and the air is full of the smell of lavender. In autumn, the leaves of the maple trees turn red and gold. In winter, the evergreen trees and the plants in the glasshouse keep the gardens green and alive."}, {"speaker": "Guide", "text": "Before we begin our walk, let me tell you about the visitor centre, which is just inside the south gate, on your right. The south gate is the main entrance to the gardens, and this is where we are standing now. In the visitor centre, you can buy tickets and ask our staff any questions you have. The ticket includes a free guidebook, with a map of the gardens and pictures of the most interesting plants, so please keep it with you during your visit. The guidebook will help you to find your way around and to learn the names of the plants you see. The visitor centre also has a small room where you can leave bags and coats, and there are toilets next to the main door."}, {"speaker": "Guide", "text": "Now let me describe the layout of the gardens, so you know where everything is. If you look at your map, you will see a large lake in the north-east corner of the gardens, with ducks and other water birds. The cafe is in the north-east corner. It stands beside the lake, and you can buy tea, coffee and sandwiches there. It is a lovely place to sit and look at the water, especially on a sunny day. The sculpture garden is on the west side. It stands near the old stone wall, and it has statues made by local artists, in stone, wood and metal. The collection changes a little each year, because the artists lend us new work. The playground is in the south-east corner. It is close to the children's entrance, and it is very popular with families. There are swings, a climbing frame and a small wooden castle for younger children. The glasshouse is in the centre. It stands just north of the small pond, and tropical plants grow there all year round, even in the coldest winter."}, {"speaker": "Narrator", "text": "You now have 30 seconds to look at questions 17 to 20."}, {"speaker": "Guide", "text": "The guided tour lasts 45 minutes, and we will walk slowly, so please stay with the group. We will stop at the glasshouse, the sculpture garden and the lake, and at each stop I will tell you about the plants and the history of that part of the gardens. At the glasshouse, we will look at orchids, palm trees and plants from the rainforest. At the sculpture garden, we will look at the statues and talk about the artists who made them. At the lake, we will look at the water plants and the birds that live there. At the end of the tour, you are free to explore the gardens on your own, for as long as you like. The last guided tour starts at 3 pm, so if your friends arrive later, they can still join that one."}, {"speaker": "Guide", "text": "Before we start, there is one important rule I must tell you about. Please remember: Visitors must not pick the flowers. Many of the plants here are rare, and some are very delicate. You may take photographs anywhere in the gardens, but please do not use a flash inside the glasshouse, because it can damage the plants. If you have any questions during the tour, please just ask me. I am happy to answer questions about the plants and the history of the gardens. At the end, near the south gate, there is a small gift shop where you can buy books and postcards about the gardens. Now, are there any questions before we begin? No? Then please follow me, and we will start at the visitor centre."}], "title": "Guided tour of a botanical garden"}, {"id": 3, "instructions": "Listen and answer Questions 21-30.", "questions": [{"answer": "B", "number": 21, "options": ["A The history of coastal towns", "B The effects of tourism on coastal towns", "C How to attract more tourists", "D House prices in Scotland"], "prompt": "What is the main focus of Anna and Ben's presentation?", "type": "multiple_choice"}, {"answer": "A", "number": 22, "options": ["A Most visitors stay for only one day", "B Most visitors stay for a week", "C Most visitors come by train", "D Most visitors stay in hotels"], "prompt": "What did Anna find in her survey of visitors?", "type": "multiple_choice"}, {"answer": "A", "number": 23, "options": ["A Use fewer slides", "B Collect more data", "C Speak more quickly", "D Change his topic"], "prompt": "What does Dr Patel advise Ben to do?", "type": "multiple_choice"}, {"answer": "A", "number": 24, "options": ["A Anna", "B Ben", "C Dr Patel"], "prompt": "Who will interview local shop owners? A Anna B Ben C Dr Patel", "type": "matching"}, {"answer": "B", "number": 25, "options": ["A Anna", "B Ben", "C Dr Patel"], "prompt": "Who will email the local council? A Anna B Ben C Dr Patel", "type": "matching"}, {"answer": "C", "number": 26, "options": ["A Anna", "B Ben", "C Dr Patel"], "prompt": "Who suggests adding a map to the first slide? A Anna B Ben C Dr Patel", "type": "matching"}, {"accepted": ["three", "3"], "answer": "three", "max_words": 3, "number": 27, "prompt": "How many case studies will Anna and Ben use?", "type": "short_answer"}, {"accepted": ["24 March", "Tuesday 24 March"], "answer": "24 March", "max_words": 3, "number": 28, "prompt": "On what date is the presentation?", "type": "short_answer"}, {"answer": "B", "number": 29, "options": ["A He has no data at all", "B He has too much data to fit into 20 minutes", "C He cannot find any house prices", "D He does not understand the topic"], "prompt": "Why is Ben worried about his part of the research?", "type": "multiple_choice"}, {"accepted": ["20 minutes"], "answer": "20 minutes", "number": 30, "prompt": "Length of presentation: ............", "type": "form_completion"}], "script": [{"speaker": "Narrator", "text": "Section 3. You will hear two students discussing their group presentation with their tutor. First, you have some time to look at questions 21 to 30."}, {"speaker": "Tutor", "text": "Good afternoon, Anna and Ben. Thank you for coming to see me about your group presentation. As you know, the presentation is on Tuesday 24 March, and it will last 20 minutes, with five minutes for questions at the end. Today I would like to check your progress and help you plan the final week."}, {"speaker": "Anna", "text": "Thank you, Dr Patel. Our presentation is about the effects of tourism on coastal towns. We chose this topic because both of us grew up near the sea, and we have seen how tourism can change a small town very quickly."}, {"speaker": "Ben", "text": "Yes, and we have decided to use three case studies. The first is a town in Cornwall, the second is a town in Wales, and the third is a town in Scotland. That way we can compare three different places."}, {"speaker": "Tutor", "text": "Three case studies is a good number. It gives you enough detail without making the presentation too long. Anna, what did you find in your survey of visitors?"}, {"speaker": "Anna", "text": "I gave a short questionnaire to 60 visitors in Cornwall last month. I found that most visitors stay for only one day. They arrive in the morning, visit the beach and the shops, and leave in the evening. Only a small number stay overnight, so local hotels do not benefit as much as the cafes and shops do."}, {"speaker": "Tutor", "text": "Sixty visitors is a good sample for a short survey. How did you choose them, and what questions did you ask?"}, {"speaker": "Anna", "text": "I stood near the harbour on two Saturdays and spoke to people as they arrived. I asked how long they planned to stay, what they planned to do, and where they planned to spend their money. Most people were happy to answer, because the questionnaire was very short and I explained that it was for a university project."}, {"speaker": "Ben", "text": "Did you ask them about the problems tourism causes, or only about their visit?"}, {"speaker": "Anna", "text": "I asked one question about problems. A few visitors said the town felt crowded at lunchtime, and some said parking was difficult, but most said they enjoyed the visit and would come back again."}, {"speaker": "Tutor", "text": "That is a very interesting result, and it will make a strong point in your presentation. Ben, what about your part of the research?"}, {"speaker": "Ben", "text": "I looked at house prices in the three towns. In all three places, house prices have risen sharply in the last ten years. Many local people, especially young people, can no longer afford to buy a house in the town where they grew up. I am a bit worried about this part, though, because I have too much data, and I do not know how to fit it all into 20 minutes."}, {"speaker": "Tutor", "text": "Tell me a little more about each town, so I can see how the comparison works."}, {"speaker": "Ben", "text": "In Cornwall, the town is small and the harbour is the centre of everything. In the summer, the population almost doubles, and many houses are bought as holiday homes. That pushes prices up, and young families move away to cheaper towns inland."}, {"speaker": "Anna", "text": "The town in Wales is different. It has a long sandy beach, and most of the new jobs are in cafes and small hotels, so wages are low even when house prices are high."}, {"speaker": "Ben", "text": "And in Scotland, the town is further north and the tourist season is shorter, but house prices have still risen fast. A small cottage that cost very little ten years ago now costs far more than a local worker can afford."}, {"speaker": "Tutor", "text": "That contrast will work well. Each town shows the same problem in a different way."}, {"speaker": "Tutor", "text": "That is a common problem, Ben. My advice is to use fewer slides. At the moment you have 25 slides, which is far too many for a 20-minute talk. Try to reduce them to no more than 15 slides, and choose only the most important numbers. A clear graph is better than a long list of figures."}, {"speaker": "Ben", "text": "The problem is that I have too much data to fit into 20 minutes, so I need to choose only the figures that tell the story. I have one slide for every year of house prices, and that is far too many. I will keep one graph for each town, showing the change over ten years, and I will talk through the other figures instead of showing them."}, {"speaker": "Anna", "text": "That sounds much better. We can also move the detailed table to a handout, so the audience can look at it afterwards if they want the exact figures."}, {"speaker": "Tutor", "text": "A handout is a good idea, but keep it to one page. Remember, the audience should listen to you, not read a long document while you are speaking."}, {"speaker": "Ben", "text": "I will do that. I will also put the main point of each slide in large letters at the top, so people can follow the argument even if they miss a number."}, {"speaker": "Anna", "text": "That makes sense. I will also interview some local shop owners this week, to hear their views in their own words. I think a short quotation from a shop owner will make the presentation more lively."}, {"speaker": "Ben", "text": "Good idea. And I will email the local council in Wales to ask for their latest figures on tourism. I sent them a message last week, but I have not had a reply yet, so I will try again tomorrow."}, {"speaker": "Tutor", "text": "Excellent. One more suggestion: I suggest adding a map to your first slide, so the audience can see at once where your three towns are. A map will help people follow the comparison much more easily than a list of place names."}, {"speaker": "Anna", "text": "We will do that. So, to summarise, Ben will contact the council again and cut his slides down, and I will interview the shop owners and prepare the map. Is that right?"}, {"speaker": "Anna", "text": "For the final week, I will interview the shop owners this week, and I will write up their answers the same evening, so we can choose the best quotations together the next day."}, {"speaker": "Ben", "text": "I will email the council again tomorrow morning, and I will finish cutting the slides by the end of the week. If the council replies, I will add their figures to the handout, not to the slides."}, {"speaker": "Anna", "text": "Then on Friday we can practise the whole presentation from start to finish. We can time each part, so we know we can finish in 20 minutes and still leave time for questions."}, {"speaker": "Ben", "text": "Practising will also help me speak more slowly. When I am nervous, I speak too fast, and I want the audience to understand the house-price figures clearly."}, {"speaker": "Tutor", "text": "Practising together is the best preparation. Try to practise in the room where you will give the presentation, if you can, so you feel comfortable on the day."}, {"speaker": "Ben", "text": "Yes, and we will meet again on Friday to practise the whole presentation together. We need to practise speaking slowly and clearly, because 20 minutes goes very quickly."}, {"speaker": "Tutor", "text": "That sounds like a good plan. Please send me your final slides by Monday morning, so I can look at them before Tuesday. Good luck, both of you."}], "title": "Academic discussion"}, {"id": 4, "instructions": "Listen and answer Questions 31-40.", "questions": [{"accepted": ["waggle dance", "the waggle dance"], "answer": "waggle dance", "number": 31, "prompt": "Name of the dance: ............", "type": "form_completion"}, {"accepted": ["Karl von Frisch", "von Frisch"], "answer": "Karl von Frisch", "number": 32, "prompt": "Scientist who first described the dance: ............", "type": "form_completion"}, {"accepted": ["5 kilometres", "up to 5 kilometres"], "answer": "5 kilometres", "number": 33, "prompt": "Maximum distance bees can travel from the hive: ............", "type": "form_completion"}, {"accepted": ["1973"], "answer": "1973", "number": 34, "prompt": "Year von Frisch received the Nobel Prize: ............", "type": "form_completion"}, {"accepted": ["location of food", "location of the food"], "answer": "location of food", "number": 35, "prompt": "What the dance tells other bees: the ............", "type": "form_completion"}, {"accepted": ["nectar and pollen"], "answer": "nectar and pollen", "number": 36, "prompt": "What forager bees collect: ............", "type": "form_completion"}, {"answer": "B", "number": 37, "options": ["A How good the food is", "B The direction of the food in relation to the sun", "C How far away the hive is", "D The smell of the flower"], "prompt": "What does the angle of the waggle dance show?", "type": "multiple_choice"}, {"answer": "B", "number": 38, "options": ["A By the colour of the bee", "B By the length of the waggle run and how long the dance lasts", "C By the sound of the wings only", "D By the number of bees watching"], "prompt": "How is the distance to the food shown in the dance?", "type": "multiple_choice"}, {"accepted": ["smell"], "answer": "smell", "max_words": 3, "number": 39, "prompt": "Apart from movement, what else do bees use to communicate about flowers?", "type": "short_answer"}, {"accepted": ["no food"], "answer": "no food", "max_words": 3, "number": 40, "prompt": "What do other bees return with if a bee gives the wrong angle in its dance?", "type": "short_answer"}], "script": [{"speaker": "Narrator", "text": "Section 4. You will hear a lecture about how honeybees communicate. First, you have some time to look at questions 31 to 38."}, {"speaker": "Lecturer", "text": "Good morning, everyone. In today's lecture, we are going to look at one of the most remarkable forms of communication in the animal world: how honeybees tell each other where to find food. Honeybees live in large colonies, sometimes with more than 50,000 bees in a single hive, and they need large amounts of food to feed the colony. Forager bees collect nectar and pollen. A single bee cannot search a whole area on its own, so bees share information with each other. When a forager bee finds a good source of nectar, it flies back to the hive and performs a special dance to tell the other bees where the food is."}, {"speaker": "Lecturer", "text": "The dance is called the waggle dance. The scientist who first described it is Karl von Frisch. Von Frisch was an Austrian scientist, and he spent many years watching bees in glass hives. The glass walls let him watch the bees inside the hive without disturbing them. He marked individual bees with tiny dots of paint, so that he could follow one bee over several days. He also moved dishes of sugar water to different places around the hive, and he watched how the dance changed each time. In one famous experiment, he used a mirror to change the apparent position of the sun, and the bees changed the angle of their dance in response. This showed him that the dance was not random. In fact, the dance gives the other bees two very important pieces of information: the direction of the food and the distance to the food. In other words, the dance tells other bees the location of food. For this work, Von Frisch received the Nobel Prize in 1973, together with two other scientists who studied animal behaviour."}, {"speaker": "Lecturer", "text": "So, how does the waggle dance work? First, the bee walks in a straight line while shaking its body from side to side. Then it turns, walks back in a curve, and repeats the straight run. The angle of this straight run is the key to the direction. Inside the dark hive, the bees cannot see the sun, so the dancer uses the sun as a reference point. If the food is in the same direction as the sun, the bee dances straight up the wall of the hive. If the food is in the opposite direction, it dances straight down. In this way, the angle of the dance shows the direction of the food in relation to the sun. Let me give you a worked example. Suppose the food is 60 degrees to the right of the sun. The dancer will then run at an angle of 60 degrees to the right of the vertical line on the wall of the hive. If the food is 90 degrees to the left of the sun, the run will point 90 degrees to the left. The other bees watch the dancer, and they measure this angle with great care, because a small error can send them a long way from the food."}, {"speaker": "Lecturer", "text": "The distance is shown in a different way. Distance is shown by the length of the waggle run and how long the dance lasts. A short waggle run means the food is close to the hive. A long waggle run means the food is far away. Here is a simple example. A waggle run that lasts about one second tells the other bees that the food is roughly one kilometre away. A run of about two seconds means the food is roughly twice as far away. When the food is very close, the waggle run is very short. For food that is far away, the dancer repeats the dance many times. Bees can travel up to 5 kilometres from the hive, although most food is found quite close to home."}, {"speaker": "Narrator", "text": "You now have 30 seconds to look at questions 39 to 40."}, {"speaker": "Lecturer", "text": "Apart from movement, bees also use smell to communicate about flowers. Each flower has its own smell, and the dancing bee carries some of that smell on its body, so the other bees can recognise the flower when they arrive. The dancer also shares a taste of the nectar, so the followers learn its taste before they leave the hive. This matters, because a field may hold many different flowers at the same time. The smell tells them which flower to look for, while the dance tells them where to look. Without the smell, the bees might arrive in the right place but visit the wrong flowers, and they would come home with nothing."}, {"speaker": "Lecturer", "text": "In addition, bees can hear the sound of the dance. The wings of the dancing bee make a low buzzing sound, and this sound helps the other bees to follow the dancer in the dark. The followers stand close behind the dancer and touch her with their antennae as she moves. But the system only works when the dance is accurate. If a bee gives the wrong angle, the other bees return with no food. In his experiments, when the angle was changed, the bees flew to the wrong place and came back empty. The colony therefore depends on accurate communication, and a single mistake can waste the time and energy of many bees."}, {"speaker": "Lecturer", "text": "Scientists are also interested in how young bees learn to read the dance. A young bee does not start by dancing. First, it spends several days inside the hive, then it begins to follow the dancers and watch them again and again. At first, its own dances are short and less accurate, and few bees follow them. But with practice, the young bee improves, and its dances become clearer and more precise. Older, experienced foragers are the best dancers, and the younger bees seem to learn by watching them. Its first flights are short and close to the hive."}, {"speaker": "Lecturer", "text": "Another interesting question is what happens when dances disagree. On a warm day, several foragers may return at the same time, each dancing for a different place. One bee may dance for a field to the east, while another dances for a garden to the west. The colony cannot follow every dancer at once, so how does it choose? The answer seems to be that the dance which is repeated most often wins the most followers. Each time a bee returns with a full load, it dances again, and more bees fly out to that place. In this way, the number of dancers for one place grows, while the number for other places falls away. The colony reaches a decision together, without any single bee giving an order."}, {"speaker": "Lecturer", "text": "There are still open questions for researchers. For example, how exactly do bees measure distance? Some scientists think the bee measures the energy it uses on the flight, while others think it watches the landscape move past as it flies. On cloudy days, bees can still use the pattern of light in the sky, but we do not yet fully understand how. To conclude, the waggle dance is a clear example of how animals can pass on complex information without words. The bees communicate the location of food and the distance to it, all through movement, sound and smell. In our next lecture, we will look at how ants use chemical trails to find food. Thank you for listening, and please read chapter six before next week."}, {"speaker": "Narrator", "text": "That is the end of Section 4. You now have one minute to check your answers."}], "title": "Academic lecture: how honeybees communicate"}], "test": "IELTS Academic Listening"}, "reading": {"passages": [{"id": 1, "questions": [{"answer": "TRUE", "number": 1, "prompt": "Early humans shaped natural glass into tools and weapons.", "type": "true_false_not_given"}, {"answer": "FALSE", "number": 2, "prompt": "The first man-made glass objects were large windows.", "type": "true_false_not_given"}, {"answer": "FALSE", "number": 3, "prompt": "Egyptian glass was used mainly by ordinary people.", "type": "true_false_not_given"}, {"answer": "FALSE", "number": 4, "prompt": "Glassblowing was invented in Venice.", "type": "true_false_not_given"}, {"answer": "TRUE", "number": 5, "prompt": "Pilkington developed the float process in the 1950s.", "type": "true_false_not_given"}, {"answer": "C", "number": 6, "options": ["A They were used mainly in temples.", "B They were large and transparent.", "C They were small decorative items.", "D They were made by blowing air into molten glass."], "prompt": "What does the writer say about the first glass objects made in Mesopotamia?", "type": "multiple_choice"}, {"answer": "B", "number": 7, "options": ["A To be closer to sources of sand.", "B To reduce the risk of fire and to protect trade secrets.", "C To employ more workers.", "D To be nearer to the port."], "prompt": "Why were the glass furnaces moved to the island of Murano?", "type": "multiple_choice"}, {"answer": "B", "number": 8, "options": ["A It used less sand than earlier methods.", "B It produced perfectly flat sheets of glass.", "C It allowed glass to be made in many colours.", "D It made glass that changed colour in sunlight."], "prompt": "What was the main advantage of the float process?", "type": "multiple_choice"}, {"answer": "beads and vessels", "max_words": 3, "number": 9, "prompt": "The earliest man-made glass objects were ............", "type": "sentence_completion"}, {"answer": "core of clay", "max_words": 3, "number": 10, "prompt": "Egyptian craftsmen shaped glass around a ............", "type": "sentence_completion"}, {"answer": "windows", "max_words": 3, "number": 11, "prompt": "In Roman public baths, glass was used for ............", "type": "sentence_completion"}, {"answer": "leave the island", "max_words": 3, "number": 12, "prompt": "Glassmakers on Murano were forbidden to ............", "type": "sentence_completion"}, {"answer": "molten tin", "max_words": 3, "number": 13, "prompt": "The float process involves pouring molten glass onto ............", "type": "sentence_completion"}], "text": "Glass is one of the oldest materials used by human beings, and it is also one of the most familiar objects in daily life. We look through it, drink from it, and rely on it to protect us from the weather, yet few people stop to consider how it came to exist. Glass occurs naturally when sand rich in silica is heated to very high temperatures, for example by lightning or volcanic activity. The result is a dark, glassy rock called obsidian, which early humans shaped into sharp tools and weapons thousands of years ago. The first man-made glass, however, was the product of human ingenuity rather than accident, and its story spans more than three thousand years.\n\nThe earliest evidence of glassmaking comes from Mesopotamia, in the region of modern-day Iraq and Syria, around 1500 BCE. Craftsmen there discovered that heating sand together with plant ash produced a coloured, glassy substance. Their first products were small and decorative: beads, amulets and tiny vessels for perfume and oil. These objects were valued as luxury goods and traded across the ancient world. Glass was not yet transparent, and its colours, deep blue, green and amber, came from minerals in the sand and ash.\n\nEgyptian craftsmen developed the art further. They used a method known as core-forming, in which molten glass was wound around a core of clay or sand shaped like the inside of a vessel. Once the glass had cooled, the core was scraped out, leaving a hollow container. Egyptian workshops produced elegant bottles and jars, often decorated with wavy patterns in contrasting colours. Glass was still rare and expensive, and it was used mainly by the wealthy and in temples. Ordinary people continued to use pottery and stone.\n\nThe great turning point came in the first century BCE, when glassblowing was invented, probably in Syria. A glassmaker gathered a blob of molten glass on the end of a hollow iron tube and blew air into it, inflating the glass like a balloon. The technique was fast, cheap and versatile, and it transformed glass from a luxury material into an everyday one. Under the Roman Empire, glass vessels became common in homes across Europe, North Africa and the Middle East. Roman builders also used glass for windows in public baths and wealthy houses, although the glass was thick, uneven and far from clear.\n\nAfter the fall of Rome, the centre of European glassmaking moved to Venice. By the thirteenth century, the city's glassmakers were famous for their skill, and in 1291 the authorities moved all the furnaces to the island of Murano, partly to reduce the risk of fire and partly to keep the secrets of the trade under control. Glassmakers on Murano were forbidden to leave the island, and anyone who revealed the secrets of Venetian glass risked severe punishment. Murano workshops produced mirrors, chandeliers and fine tableware that were exported all over Europe, and Venetian glass remained the finest in the world for several centuries.\n\nThe next great change came with the Industrial Revolution. In the nineteenth century, new methods allowed glass to be made in large sheets for the first time. The cylinder process, in which a large cylinder of glass was blown and then cut open and flattened, made window glass affordable for ordinary homes. Railways, factories and greenhouses all used glass on a vast scale, and glass became a symbol of modern life. Yet the glass produced in this way was still imperfect, with waves and distortions that blurred the view.\n\nThe problem was finally solved in the 1950s by Alastair Pilkington, a British engineer. His float process involved pouring molten glass onto a bath of molten tin. Because the glass floated on the surface of the heavier liquid metal, it spread out into a perfectly flat sheet of even thickness. Float glass was cheaper, clearer and stronger than any glass made before, and it quickly became the standard method of production worldwide. Today, almost all the flat glass in windows, cars and mirrors is made by the float process.\n\nModern glass is far more than a simple transparent sheet. Scientists have developed glass that can resist bullets, glass that changes colour in sunlight, and glass fibres thinner than a human hair that carry telephone calls and internet data across oceans. Glass is used in telescopes, in solar panels and in the screens of smartphones. From a lump of volcanic rock to a material that shapes the modern world, the story of glass is a story of human curiosity, craftsmanship and science working together over thousands of years.", "title": "The Story of Glass"}, {"id": 2, "questions": [{"answer": "vii", "number": 14, "options": ["i The technology that made it possible", "ii The effect on cities and commuting", "iii A permanent change, not a passing trend", "iv The human cost of working alone", "v What the research says about productivity", "vi Why some employers still resist", "vii The scale of the change", "viii A search for a better balance"], "prompt": "Paragraph A", "type": "matching_headings"}, {"answer": "i", "number": 15, "options": ["i The technology that made it possible", "ii The effect on cities and commuting", "iii A permanent change, not a passing trend", "iv The human cost of working alone", "v What the research says about productivity", "vi Why some employers still resist", "vii The scale of the change", "viii A search for a better balance"], "prompt": "Paragraph B", "type": "matching_headings"}, {"answer": "v", "number": 16, "options": ["i The technology that made it possible", "ii The effect on cities and commuting", "iii A permanent change, not a passing trend", "iv The human cost of working alone", "v What the research says about productivity", "vi Why some employers still resist", "vii The scale of the change", "viii A search for a better balance"], "prompt": "Paragraph C", "type": "matching_headings"}, {"answer": "iv", "number": 17, "options": ["i The technology that made it possible", "ii The effect on cities and commuting", "iii A permanent change, not a passing trend", "iv The human cost of working alone", "v What the research says about productivity", "vi Why some employers still resist", "vii The scale of the change", "viii A search for a better balance"], "prompt": "Paragraph D", "type": "matching_headings"}, {"answer": "vi", "number": 18, "options": ["i The technology that made it possible", "ii The effect on cities and commuting", "iii A permanent change, not a passing trend", "iv The human cost of working alone", "v What the research says about productivity", "vi Why some employers still resist", "vii The scale of the change", "viii A search for a better balance"], "prompt": "Paragraph E", "type": "matching_headings"}, {"answer": "ii", "number": 19, "options": ["i The technology that made it possible", "ii The effect on cities and commuting", "iii A permanent change, not a passing trend", "iv The human cost of working alone", "v What the research says about productivity", "vi Why some employers still resist", "vii The scale of the change", "viii A search for a better balance"], "prompt": "Paragraph F", "type": "matching_headings"}, {"answer": "B", "number": 20, "options": ["A cannot be done from home at all.", "B could be done remotely at least part of the time.", "C require expensive new technology.", "D are less efficient when done remotely."], "prompt": "According to the McKinsey report, most office jobs...", "type": "multiple_choice"}, {"answer": "A", "number": 21, "options": ["A They completed 13 percent more calls than office workers.", "B They took longer breaks than office workers.", "C They were less productive overall.", "D They took more sick days than office workers."], "prompt": "What did the Stanford study find about home workers?", "type": "multiple_choice"}, {"answer": "B", "number": 22, "options": ["A To reduce spending on office rent.", "B Because young employees need mentoring and face-to-face contact aids innovation.", "C Because home workers asked to return.", "D Because video-conferencing software is unreliable."], "prompt": "Why have some large companies ordered staff back to the office?", "type": "multiple_choice"}, {"answer": "home", "max_words": 3, "number": 23, "prompt": "In 2019, fewer than one worker in twenty worked mainly from ............", "type": "sentence_completion"}, {"answer": "calls", "max_words": 3, "number": 24, "prompt": "Home workers in the Stanford study completed 13 percent more ............ than office workers.", "type": "sentence_completion"}, {"answer": "switch off", "max_words": 3, "number": 25, "prompt": "Many home workers find it difficult to ............ at the end of the day.", "type": "sentence_completion"}, {"answer": "flats", "max_words": 3, "number": 26, "prompt": "Some former offices in city centres have been converted into ............", "type": "sentence_completion"}], "text": "In 2019, working from home was a rare privilege. In most wealthy countries, fewer than one worker in twenty did their job mainly from home, and the idea of an office without desks seemed unrealistic to many managers. Then, in early 2020, the COVID-19 pandemic forced millions of people to work from their kitchens and spare bedrooms almost overnight. What began as an emergency measure has become one of the most significant changes in the world of work for a century. By 2023, surveys suggested that around a third of office workers in the United States and Europe worked from home for at least part of the week, and very few expected a full return to the old pattern.\n\nThe change would have been impossible without technology. High-speed internet, cheap laptops, video-conferencing software and cloud storage mean that a worker can now take part in meetings, share documents and collaborate with colleagues from almost anywhere. A report by the consulting firm McKinsey estimated that most office jobs could be done remotely for at least part of the time without any loss of efficiency. For employers, the technology also offers savings: a company that needs less office space spends less on rent, heating and maintenance, and it can hire workers who live far from its headquarters.\n\nOne of the most surprising findings of recent years is that people who work from home are often more productive than their office-based colleagues. A well-known study by researchers at Stanford University followed 16,000 employees at a large Chinese travel company. Those who worked from home four days a week completed 13 percent more calls than a control group in the office, and they took fewer sick days and shorter breaks. Other studies have found similar results, although the gains tend to be largest for experienced workers doing individual tasks. For creative work that depends on discussion and chance encounters, the evidence is less clear, and some researchers argue that face-to-face contact still matters.\n\nYet remote working also has a human cost. Many home workers report feelings of loneliness and isolation, especially those who live alone. Without the casual conversations of the office, it can be harder to build friendships, learn from colleagues or feel part of a team. The boundary between work and home life can also disappear. Surveys show that home workers often work longer hours than office workers, answering emails late in the evening and finding it difficult to switch off. For parents, the situation is mixed: some value the time saved on commuting, while others find it hard to concentrate when children are at home.\n\nSome employers remain unconvinced. A number of large companies, including several well-known banks and technology firms, have ordered staff back to the office for most of the week, arguing that young employees need mentoring and that innovation suffers when people rarely meet. Managers also worry about supervision: how can they know whether an employee at home is working or watching television? Some firms have responded with software that monitors keystrokes and screen activity, but such surveillance has proved unpopular and, critics say, damages trust. The compromise adopted by most organisations is the hybrid model, in which staff spend two or three days a week in the office and the rest at home.\n\nThe shift has also changed cities. With fewer people commuting every day, rush-hour traffic has fallen in many places, and demand for office space in city centres has weakened. Some former offices have been converted into flats, while cafes and shops that depended on office workers have struggled. At the same time, workers who no longer need to live near their employer have moved to smaller towns and rural areas, where housing is cheaper and life is quieter. Urban planners now face a difficult question: if the office is no longer the centre of working life, what should city centres be for? The answer is still unclear, but few experts believe that the old pattern of five days a week in the office will return. Remote working, in one form or another, appears to be here to stay.", "title": "Working from Home: A Quiet Revolution"}, {"id": 3, "questions": [{"answer": "hippocampus", "number": 27, "options": ["hippocampus", "cortex", "consolidation", "emotional", "fewer", "weakens", "dreams", "neurons", "strengthens", "visual"], "prompt": "During deep sleep, the brain transfers memories from the ............ to the cortex.", "type": "summary_completion"}, {"answer": "cortex", "number": 28, "options": ["hippocampus", "cortex", "consolidation", "emotional", "fewer", "weakens", "dreams", "neurons", "strengthens", "visual"], "prompt": "During deep sleep, the brain transfers memories from the hippocampus to the ............", "type": "summary_completion"}, {"answer": "consolidation", "number": 29, "options": ["hippocampus", "cortex", "consolidation", "emotional", "fewer", "weakens", "dreams", "neurons", "strengthens", "visual"], "prompt": "This transfer of memories is known as ............", "type": "summary_completion"}, {"answer": "emotional", "number": 30, "options": ["hippocampus", "cortex", "consolidation", "emotional", "fewer", "weakens", "dreams", "neurons", "strengthens", "visual"], "prompt": "REM sleep seems especially important for ............ memories and creative thinking.", "type": "summary_completion"}, {"answer": "fewer", "number": 31, "options": ["hippocampus", "cortex", "consolidation", "emotional", "fewer", "weakens", "dreams", "neurons", "strengthens", "visual"], "prompt": "Students who stayed awake for thirty-five hours remembered ............ facts than students who had slept normally.", "type": "summary_completion"}, {"answer": "weakens", "number": 32, "options": ["hippocampus", "cortex", "consolidation", "emotional", "fewer", "weakens", "dreams", "neurons", "strengthens", "visual"], "prompt": "Some scientists argue that sleep also ............ unimportant information.", "type": "summary_completion"}, {"answer": "FALSE", "number": 33, "prompt": "The brain is completely inactive during sleep.", "type": "true_false_not_given"}, {"answer": "TRUE", "number": 34, "prompt": "REM sleep periods become longer in the second half of the night.", "type": "true_false_not_given"}, {"answer": "FALSE", "number": 35, "prompt": "A short nap can fully replace a night's sleep.", "type": "true_false_not_given"}, {"answer": "FALSE", "number": 36, "prompt": "All scientists agree that sleep strengthens memories.", "type": "true_false_not_given"}, {"answer": "B", "number": 37, "options": ["A The group that stayed awake performed better in the morning.", "B The group that slept remembered more word pairs.", "C Both groups remembered the same number of pairs.", "D The hippocampus stops working during sleep."], "prompt": "What did the word-pair experiment show?", "type": "multiple_choice"}, {"answer": "B", "number": 38, "options": ["A storing facts in the cortex.", "B forming emotional memories and creative links.", "C keeping the brain inactive.", "D replacing deep sleep."], "prompt": "According to the passage, REM sleep is especially important for...", "type": "multiple_choice"}, {"answer": "C", "number": 39, "options": ["A Revise through the night.", "B Study in the morning only.", "C Sleep after studying rather than cramming.", "D Take naps instead of sleeping at night."], "prompt": "What does the writer suggest students should do before an examination?", "type": "multiple_choice"}, {"answer": "B", "number": 40, "options": ["A Sleep is a waste of time for learners.", "B Sleep plays an essential role in learning and memory.", "C Only deep sleep matters for memory.", "D Students should never revise at night."], "prompt": "What is the writer's main conclusion?", "type": "multiple_choice"}], "text": "Most people think of sleep as a period of rest, a time when the brain switches off. In reality, the sleeping brain is remarkably active. During the night it replays the experiences of the day, sorts them, strengthens some and discards others. Scientists now believe that sleep is not simply a break from learning but an essential part of it. Without enough sleep, new knowledge fades quickly; with it, memories become stable and lasting. Understanding how this process works has become one of the most exciting areas of modern neuroscience.\n\nSleep is not a single uniform state. It is made up of cycles, each lasting about ninety minutes, in which the brain moves between two main kinds of sleep. The first is non-rapid eye movement sleep, or NREM sleep, which includes deep slow-wave sleep. The second is rapid eye movement sleep, or REM sleep, the stage in which most vivid dreaming occurs. In the first half of the night, deep NREM sleep dominates; in the second half, REM periods grow longer. Both stages appear to play different roles in memory, and both are needed for healthy learning.\n\nThe role of deep sleep was demonstrated in a series of experiments in which volunteers were asked to memorise lists of word pairs in the evening. One group then slept normally, while a second group was kept awake through the night. When both groups were tested the next morning, the sleep group remembered far more pairs than the group that had stayed awake. Brain scans showed that during deep sleep, the hippocampus, a small structure deep in the brain that is involved in forming new memories, repeatedly replayed the day's experiences and passed the information to the cortex, the outer layer of the brain, where long-term memories are stored. Researchers describe this process as consolidation: fragile new memories are gradually transformed into stable ones.\n\nREM sleep appears to serve a different purpose. Studies suggest that it is particularly important for emotional memories and for creative thinking. In one experiment, volunteers who had a period of REM sleep were better at solving puzzles that required them to make unusual connections between ideas than those who had not. Some scientists believe that during REM sleep the brain forms links between memories that seem unrelated, which may explain why solutions to difficult problems sometimes appear after a good night's sleep. Dreams, on this view, are not random noise but a visible sign of the brain reorganising its store of knowledge.\n\nThe effects of losing sleep are equally clear. After a single night without sleep, people's ability to learn new information falls sharply. In one study, students who were kept awake for thirty-five hours remembered 40 percent fewer facts than students who had slept normally. Sleep deprivation also affects attention, judgement and mood, and it impairs the ability to distinguish important information from unimportant detail. Chronic sleep loss, the kind experienced by shift workers and by students who regularly stay up late, has been linked to poorer examination results and, over longer periods, to a higher risk of memory problems in later life.\n\nThese findings have practical implications, particularly for students. Many students revise late into the night before an examination, believing that extra hours of study will improve their score. The research suggests the opposite: a night of sleep after studying is more valuable than an extra night of cramming, because sleep consolidates what has been learned. Some schools have responded by starting lessons later in the morning, and a few universities have introduced short nap rooms for students. Critics point out, however, that naps cannot fully replace a full night's sleep, and that the benefits of sleep depend on its quality as well as its length.\n\nNot all scientists agree on the details. Some argue that the main function of sleep is not to strengthen memories but to weaken them, clearing away unimportant information so that the brain does not become overloaded. Others suggest that different kinds of memory depend on different stages of sleep in ways that are still poorly understood. What is no longer disputed is that sleep and memory are closely connected, and that treating sleep as wasted time is a mistake. For anyone who wants to learn effectively, the evidence points to a simple conclusion: study well, and then sleep on it.", "title": "Sleep, Memory and the Learning Brain"}], "test": "IELTS Academic Reading"}, "writing": {"band_descriptors": {"coherence_cohesion": "Organise ideas logically into clear paragraphs, with a clear progression from one idea to the next and appropriate linking words and phrases used accurately.", "grammatical_range_accuracy": "Use a wide range of sentence structures, including complex sentences, accurately and flexibly, with only occasional minor errors.", "lexical_resource": "Use a wide range of vocabulary accurately and naturally, including less common and topic-specific words, with correct spelling and word formation.", "task_achievement": "Task 1: fully address the task by selecting and reporting the main features of the data, with an overview and accurate comparisons. Task 2: fully address all parts of the question and develop a clear position with relevant, well-supported ideas."}, "task1": {"categories": ["United States", "United Kingdom", "Japan", "Brazil", "India"], "chart_title": "Percentage of households with internet access, 2010 and 2020", "chart_type": "bar", "data_description": "In 2010, Japan had the highest share of households with internet access at 78%, followed by the United Kingdom at 73% and the United States at 71%, while Brazil stood at 41% and India at only 7%. By 2020, every country had risen: Japan reached 93%, the United Kingdom 92% and the United States 87%, Brazil rose to 74%, and India rose to 43%. Japan remained the highest in both years, and India remained the lowest despite recording the largest increase, of 36 percentage points.", "instructions": "Summarise the information by selecting and reporting the main features, and make comparisons where relevant.", "min_words": 150, "series": [{"name": "2010", "values": [71, 73, 78, 41, 7]}, {"name": "2020", "values": [87, 92, 93, 74, 43]}], "time_minutes": 20, "title": "Task 1", "unit": "%"}, "task2": {"instructions": "Give reasons for your answer and include any relevant examples from your own knowledge or experience.", "min_words": 250, "question": "Some people think that the increasing use of smartphones and social media has had a negative effect on the way people communicate with each other. To what extent do you agree or disagree?", "time_minutes": 40, "title": "Task 2"}, "test": "IELTS Academic Writing"}, "speaking": {"part1": {"questions": [{"number": 1, "prompt": "Where is your hometown?"}, {"number": 2, "prompt": "Do you like living in your hometown? Why or why not?"}, {"number": 3, "prompt": "Are you a student or do you work?"}, {"number": 4, "prompt": "What do you enjoy most about your studies or your job?"}, {"number": 5, "prompt": "What do you like to do in your free time?"}, {"number": 6, "prompt": "Do you prefer spending your free time alone or with other people? Why?"}, {"number": 7, "prompt": "What kind of food do you enjoy eating most?"}, {"number": 8, "prompt": "Do you prefer cooking at home or eating out? Why?"}, {"number": 9, "prompt": "Do you enjoy travelling? Why or why not?"}, {"number": 10, "prompt": "Where would you like to travel in the future?"}], "time_minutes": 5, "title": "Part 1 — Introduction and interview"}, "part2": {"bullet_points": ["where this place is", "how often you go there", "what you do there", "and explain why you enjoy visiting it"], "instructions": "You should say: where this place is, how often you go there, what you do there, and explain why you enjoy visiting it. You will have one minute to prepare and up to two minutes to speak.", "prep_seconds": 60, "speak_seconds": 120, "title": "Part 2 — Long turn", "topic": "Describe a place you enjoy visiting."}, "part3": {"questions": [{"number": 1, "prompt": "Why do you think people enjoy visiting new places?"}, {"number": 2, "prompt": "Do you think it is better to visit places in your own country or to travel abroad? Why?"}, {"number": 3, "prompt": "What are the advantages and disadvantages of tourism for a local community?"}, {"number": 4, "prompt": "How has tourism changed in your country in recent years?"}, {"number": 5, "prompt": "Do you think people will travel more or less in the future? Why?"}], "time_minutes": 5, "title": "Part 3 — Two-way discussion"}, "test": "IELTS Speaking"}};
+</script>
+<script>
+"use strict";
+/* ================= DATA ================= */
+/* DATA is injected by the build script: {listening, reading, writing, speaking} */
+
+/* ================= STATE ================= */
+const state = {
+  name: "", email: "",
+  section: "listening",
+  timeLeft: 0, timerId: null,
+  answers: { listening: {}, reading: {} },
+  writing: { task1: "", task2: "" },
+  speaking: { part1: [], part2: { transcript: "", duration: 0 }, part3: [] },
+  played: {},
+  results: null,
+  sent: false
+};
+
+const SECTIONS = [
+  { id: "listening", title: "Listening", minutes: 30 },
+  { id: "reading", title: "Reading", minutes: 60 },
+  { id: "writing", title: "Writing", minutes: 60 },
+  { id: "speaking", title: "Speaking", minutes: null }
+];
+
+/* ================= HELPERS ================= */
+function el(id) { return document.getElementById(id); }
+function esc(s) {
+  return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+function fmtTime(sec) {
+  sec = Math.max(0, sec);
+  const m = Math.floor(sec / 60), s = sec % 60;
+  return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+}
+function norm(s) { return String(s || "").toLowerCase().trim().replace(/\s+/g, " "); }
+function compact(s) { return norm(s).replace(/[^a-z0-9]/g, ""); }
+function wordCount(text) {
+  const t = String(text || "").trim();
+  return t ? t.split(/\s+/).length : 0;
+}
+
+/* ================= BAND TABLES (official IELTS conversions) ================= */
+const LISTENING_BAND = [[39,40,9],[37,38,8.5],[35,36,8],[32,34,7.5],[30,31,7],[27,29,6.5],[23,26,6],[20,22,5.5],[17,19,5],[14,16,4.5],[11,13,4],[8,10,3.5],[6,7,3],[4,5,2.5],[2,3,2],[1,1,1],[0,0,0]];
+const READING_BAND = [[39,40,9],[37,38,8.5],[35,36,8],[33,34,7.5],[30,32,7],[27,29,6.5],[23,26,6],[19,22,5.5],[15,18,5],[13,14,4.5],[10,12,4],[8,9,3.5],[6,7,3],[4,5,2.5],[2,3,2],[1,1,1],[0,0,0]];
+function bandFromRaw(raw, table) {
+  for (const row of table) { if (raw >= row[0] && raw <= row[1]) return row[2]; }
+  return 0;
+}
+function roundHalf(x) { return Math.round(x * 2) / 2; }
+
+/* ================= ANSWER CHECKING ================= */
+function textCorrect(user, q) {
+  const u = norm(user);
+  if (!u) return false;
+  const cands = [q.answer].concat(q.accepted || []);
+  return cands.some(function(a) { return norm(a) === u || compact(a) === compact(u); });
+}
+function checkQuestion(user, q) {
+  if (user == null || user === "") return false;
+  if (q.type === "multiple_choice" || q.type === "matching" || q.type === "matching_headings" || q.type === "true_false_not_given" || q.type === "summary_completion") {
+    return norm(user) === norm(q.answer);
+  }
+  return textCorrect(user, q);
+}
+function optionValue(opt) {
+  // options look like "A ..." or "i ..." or a plain word; value = leading token
+  const m = String(opt).match(/^\s*([A-Za-z]+)[\s\.\)]/);
+  if (m) return m[1];
+  return String(opt).trim();
+}
+
+/* ================= FLOW ================= */
+el("btn-start").addEventListener("click", function() {
+  const name = el("student-name").value.trim();
+  const email = el("student-email").value.trim();
+  if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    el("start-error").classList.remove("hidden");
+    return;
+  }
+  el("start-error").classList.add("hidden");
+  state.name = name; state.email = email;
+  el("screen-start").classList.add("hidden");
+  el("screen-test").classList.remove("hidden");
+  startSection("listening");
+});
+
+function renderSteps() {
+  const order = ["listening", "reading", "writing", "speaking"];
+  const cur = order.indexOf(state.section);
+  el("step-indicator").innerHTML = order.map(function(id, i) {
+    const s = SECTIONS[i];
+    const cls = i === cur ? "step active" : (i < cur ? "step done" : "step");
+    return '<div class="' + cls + '"><strong>' + s.title + '</strong><br>' + (s.minutes ? s.minutes + " min" : "recorded") + "</div>";
+  }).join("");
+}
+
+function startSection(id) {
+  state.section = id;
+  const sec = SECTIONS.find(function(s) { return s.id === id; });
+  el("timer-section").textContent = sec.title;
+  clearInterval(state.timerId);
+  if (sec.minutes) {
+    state.timeLeft = sec.minutes * 60;
+    el("timer-display").textContent = fmtTime(state.timeLeft);
+    el("timer-note").textContent = "Time ends automatically";
+    state.timerId = setInterval(function() {
+      state.timeLeft--;
+      el("timer-display").textContent = fmtTime(state.timeLeft);
+      if (state.timeLeft <= 300) el("timer-display").classList.add("warn");
+      if (state.timeLeft <= 0) { clearInterval(state.timerId); nextSection(); }
+    }, 1000);
+  } else {
+    el("timer-display").textContent = "--:--";
+    el("timer-note").textContent = "No overall time limit — each part is timed";
+  }
+  renderSteps();
+  if (id === "listening") renderListening();
+  if (id === "reading") renderReading();
+  if (id === "writing") renderWriting();
+  if (id === "speaking") renderSpeaking();
+  window.scrollTo(0, 0);
+}
+
+function nextSection() {
+  const order = ["listening", "reading", "writing", "speaking"];
+  const i = order.indexOf(state.section);
+  if (i < order.length - 1) startSection(order[i + 1]);
+  else finishTest();
+}
+
+function navButtons(isLast) {
+  return '<button class="btn" id="btn-next">' + (isLast ? "Finish test — see my results" : "Next section") + "</button>";
+}
+
+/* ================= LISTENING ================= */
+function renderListening() {
+  const L = DATA.listening;
+  let html = '<div class="card"><h2>Listening — 30 minutes, 40 questions</h2>'
+    + '<p>Listen to each recording <strong>once</strong>. You can pause while it plays, but you cannot replay a recording after it has finished. Each recording begins with time to look at the questions, and the last recording ends with one minute to check your answers. Answer the questions for that section, then play the next recording.</p>'
+    + '<p class="muted">The practice audio uses several voices. The real IELTS uses several accents.</p></div>';
+  L.sections.forEach(function(sec) {
+    html += '<div class="card"><h3>Section ' + sec.id + " — " + esc(sec.title) + "</h3>"
+      + '<p class="muted">' + esc(sec.instructions) + "</p>"
+      + '<div class="audio-box"><audio id="aud-' + sec.id + '" src="audio/section' + sec.id + '.mp3" preload="metadata"></audio>'
+      + '<button class="btn small" id="play-' + sec.id + '">Play Section ' + sec.id + '</button> '
+      + '<button class="btn small secondary" id="pause-' + sec.id + '" disabled>Pause</button> '
+      + '<span class="status" id="aud-status-' + sec.id + '">Not played yet</span></div>';
+    sec.questions.forEach(function(q) { html += renderQuestion("listening", q); });
+    html += "</div>";
+  });
+  html += '<div class="card">' + navButtons(false) + "</div>";
+  el("section-body").innerHTML = html;
+  L.sections.forEach(function(sec) {
+    const audio = el("aud-" + sec.id);
+    const playBtn = el("play-" + sec.id);
+    const pauseBtn = el("pause-" + sec.id);
+    const status = el("aud-status-" + sec.id);
+    playBtn.addEventListener("click", function() {
+      if (state.played[sec.id]) return;
+      audio.play();
+      playBtn.disabled = true; pauseBtn.disabled = false;
+      status.textContent = "Playing...";
+    });
+    pauseBtn.addEventListener("click", function() {
+      audio.pause();
+      playBtn.disabled = false; pauseBtn.disabled = true;
+      status.textContent = "Paused — press Play to continue";
+    });
+    audio.addEventListener("timeupdate", function() {
+      status.textContent = "Playing... " + fmtTime(Math.floor(audio.currentTime)) + " / " + fmtTime(Math.floor(audio.duration || 0));
+    });
+    audio.addEventListener("ended", function() {
+      state.played[sec.id] = true;
+      playBtn.disabled = true; pauseBtn.disabled = true;
+      status.textContent = "Recording finished — you cannot replay it.";
+    });
+  });
+  bindAnswers("listening");
+  el("btn-next").addEventListener("click", function() { clearInterval(state.timerId); nextSection(); });
+}
+
+/* ================= READING ================= */
+function renderReading() {
+  const R = DATA.reading;
+  let html = '<div class="card"><h2>Reading — 60 minutes, 40 questions</h2>'
+    + "<p>Read the three passages and answer all 40 questions. For sentence completion, write <strong>no more than three words</strong>.</p></div>";
+  R.passages.forEach(function(p, pi) {
+    const paras = p.text.split(/\n\n+/);
+    const labels = "ABCDEFGH";
+    html += '<div class="card"><h3>Passage ' + p.id + " — " + esc(p.title) + "</h3><div class=\"passage\">";
+    paras.forEach(function(para, i) {
+      if (R.passages.length > 1 && pi === 1) {
+        html += '<p><span class="plabel">Paragraph ' + labels[i] + ".</span> " + esc(para) + "</p>";
+      } else {
+        html += "<p>" + esc(para) + "</p>";
+      }
+    });
+    html += "</div>";
+    p.questions.forEach(function(q) { html += renderQuestion("reading", q); });
+    html += "</div>";
+  });
+  html += '<div class="card">' + navButtons(false) + "</div>";
+  el("section-body").innerHTML = html;
+  bindAnswers("reading");
+  el("btn-next").addEventListener("click", function() { clearInterval(state.timerId); nextSection(); });
+}
+
+/* ================= QUESTION RENDERING ================= */
+function renderQuestion(section, q) {
+  const key = section === "listening" ? "L" + q.number : "R" + q.number;
+  const saved = state.answers[section][q.number];
+  let inner = "";
+  if (q.type === "multiple_choice" || q.type === "matching" || q.type === "matching_headings" || q.type === "true_false_not_given") {
+    let opts = q.options;
+    if (q.type === "true_false_not_given") opts = ["TRUE", "FALSE", "NOT GIVEN"];
+    inner = '<div class="opts">' + opts.map(function(o) {
+      const v = q.type === "true_false_not_given" ? o : optionValue(o);
+      const checked = saved === v ? " checked" : "";
+      return '<label><input type="radio" name="' + key + '" value="' + esc(v) + '"' + checked + "> " + esc(o) + "</label>";
+    }).join("") + "</div>";
+  } else if (q.type === "summary_completion") {
+    inner = '<select data-q="' + key + '"><option value="">— Choose a word —</option>' + q.options.map(function(o) {
+      const sel = saved === o ? " selected" : "";
+      return '<option value="' + esc(o) + '"' + sel + ">" + esc(o) + "</option>";
+    }).join("") + "</select>";
+  } else {
+    // form_completion, short_answer, sentence_completion
+    const prompt = esc(q.prompt).replace(/\.{3,}/g, " ______ ");
+    inner = '<p>' + prompt + '</p><input type="text" data-q="' + key + '" value="' + esc(saved || "") + '" placeholder="Your answer">';
+    return '<div class="q"><span class="qn">Question ' + q.number + ".</span> " + inner + "</div>";
+  }
+  let prompt = esc(q.prompt);
+  if (q.type === "matching") {
+    // prompts may already contain the options inline; strip them, options are shown below
+    prompt = prompt.replace(/\sA\s.*$/, "");
+  }
+  return '<div class="q"><span class="qn">Question ' + q.number + ".</span> " + prompt + inner + "</div>";
+}
+
+function bindAnswers(section) {
+  el("section-body").querySelectorAll("input[type=text][data-q], select[data-q]").forEach(function(inp) {
+    inp.addEventListener("input", function() {
+      const n = parseInt(inp.getAttribute("data-q").slice(1), 10);
+      state.answers[section][n] = inp.value;
+    });
+    inp.addEventListener("change", function() {
+      const n = parseInt(inp.getAttribute("data-q").slice(1), 10);
+      state.answers[section][n] = inp.value;
+    });
+  });
+  el("section-body").querySelectorAll("input[type=radio]").forEach(function(r) {
+    r.addEventListener("change", function() {
+      const n = parseInt(r.name.slice(1), 10);
+      state.answers[section][n] = r.value;
+    });
+  });
+}
+
+/* ================= WRITING ================= */
+function renderWriting() {
+  const W = DATA.writing;
+  const t1 = W.task1, t2 = W.task2;
+  let html = '<div class="card"><h2>Writing — 60 minutes, 2 tasks</h2>'
+    + "<p>Task 1: at least 150 words (about 20 minutes). Task 2: at least 250 words (about 40 minutes).</p>"
+    + "<details><summary>How Writing is marked (band descriptors)</summary>"
+    + "<p><strong>Task Achievement / Task Response:</strong> " + esc(W.band_descriptors.task_achievement) + "</p>"
+    + "<p><strong>Coherence and Cohesion:</strong> " + esc(W.band_descriptors.coherence_cohesion) + "</p>"
+    + "<p><strong>Lexical Resource:</strong> " + esc(W.band_descriptors.lexical_resource) + "</p>"
+    + "<p><strong>Grammatical Range and Accuracy:</strong> " + esc(W.band_descriptors.grammatical_range_accuracy) + "</p></details></div>";
+  html += '<div class="card"><h3>Task 1 — ' + esc(t1.chart_title) + "</h3>"
+    + "<p>" + esc(t1.instructions) + "</p>"
+    + '<p><strong>You should write at least 150 words.</strong></p>'
+    + '<div class="chart-wrap">' + buildBarChart(t1) + "</div>"
+    + "<p>" + esc(t1.data_description) + "</p>"
+    + '<textarea id="w-task1" placeholder="Write your answer here...">' + esc(state.writing.task1) + "</textarea>"
+    + '<p class="wordcount" id="wc-task1">0 words (minimum 150)</p></div>';
+  html += '<div class="card"><h3>Task 2</h3><p>' + esc(t2.question) + "</p>"
+    + "<p>" + esc(t2.instructions) + "</p>"
+    + '<p><strong>You should write at least 250 words.</strong></p>'
+    + '<textarea id="w-task2" placeholder="Write your essay here...">' + esc(state.writing.task2) + "</textarea>"
+    + '<p class="wordcount" id="wc-task2">0 words (minimum 250)</p></div>';
+  html += '<div class="card">' + navButtons(false) + "</div>";
+  el("section-body").innerHTML = html;
+  const a = el("w-task1"), b = el("w-task2");
+  function upd(ta, wcEl, min) {
+    const n = wordCount(ta.value);
+    wcEl.textContent = n + " words (minimum " + min + ")";
+    wcEl.classList.toggle("low", n < min);
+  }
+  a.addEventListener("input", function() { state.writing.task1 = a.value; upd(a, el("wc-task1"), 150); });
+  b.addEventListener("input", function() { state.writing.task2 = b.value; upd(b, el("wc-task2"), 250); });
+  upd(a, el("wc-task1"), 150); upd(b, el("wc-task2"), 250);
+  el("btn-next").addEventListener("click", function() { clearInterval(state.timerId); nextSection(); });
+}
+
+function buildBarChart(t1) {
+  const cats = t1.categories, series = t1.series;
+  const maxV = 100;
+  const W = 640, H = 320, padL = 40, padB = 60, padT = 30;
+  const chartW = W - padL - 20, chartH = H - padT - padB;
+  const groupW = chartW / cats.length;
+  const barW = Math.min(34, (groupW - 24) / series.length);
+  const colors = ["#1e3a5f", "#3b82f6"];
+  let svg = '<svg viewBox="0 0 ' + W + " " + H + '" width="100%" role="img" aria-label="' + esc(t1.chart_title) + '">';
+  svg += '<text x="' + (W / 2) + '" y="18" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e293b">' + esc(t1.chart_title) + "</text>";
+  [0, 25, 50, 75, 100].forEach(function(v) {
+    const y = padT + chartH - (v / maxV) * chartH;
+    svg += '<line x1="' + padL + '" y1="' + y + '" x2="' + (W - 20) + '" y2="' + y + '" stroke="#e2e8f0"/>';
+    svg += '<text x="' + (padL - 6) + '" y="' + (y + 4) + '" text-anchor="end" font-size="11" fill="#64748b">' + v + "%</text>";
+  });
+  cats.forEach(function(cat, i) {
+    const gx = padL + i * groupW + (groupW - series.length * barW) / 2;
+    series.forEach(function(s, j) {
+      const v = s.values[i];
+      const h = (v / maxV) * chartH;
+      const x = gx + j * barW, y = padT + chartH - h;
+      svg += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + barW + '" height="' + h.toFixed(1) + '" fill="' + colors[j % colors.length] + '"/>';
+      svg += '<text x="' + (x + barW / 2).toFixed(1) + '" y="' + (y - 4).toFixed(1) + '" text-anchor="middle" font-size="11" fill="#1e293b">' + v + "%</text>";
+    });
+    svg += '<text x="' + (padL + i * groupW + groupW / 2).toFixed(1) + '" y="' + (H - padB + 18) + '" text-anchor="middle" font-size="12" fill="#1e293b">' + esc(cat) + "</text>";
+  });
+  series.forEach(function(s, j) {
+    const lx = padL + j * 130;
+    svg += '<rect x="' + lx + '" y="' + (H - 22) + '" width="14" height="14" fill="' + colors[j % colors.length] + '"/>';
+    svg += '<text x="' + (lx + 20) + '" y="' + (H - 10) + '" font-size="12" fill="#1e293b">' + esc(s.name) + " (" + esc(t1.unit) + ")</text>";
+  });
+  svg += "</svg>";
+  return svg;
+}
+
+/* ================= SPEAKING ================= */
+let recogSupported = ("SpeechRecognition" in window) || ("webkitSpeechRecognition" in window);
+let mediaRecorder = null, recStream = null, recStart = 0, recTarget = null, recTimer = null;
+
+function renderSpeaking() {
+  const S = DATA.speaking;
+  let html = '<div class="card"><h2>Speaking — 3 parts</h2>'
+    + "<p>Answer out loud using your microphone. Your words are transcribed automatically"
+    + (recogSupported ? "." : " (live transcription is not supported in this browser — your typed answers will be used instead).")
+    + " If the microphone does not work, type your answer in the box instead. Your transcripts are sent to your teacher.</p></div>";
+  // Part 1
+  html += '<div class="card"><h3>Part 1 — Introduction and interview (about 5 minutes)</h3>';
+  S.part1.questions.forEach(function(q, i) {
+    html += speakBlock("p1-" + i, "Question " + q.number, q.prompt, state.speaking.part1[i] || { transcript: "", duration: 0 });
+  });
+  html += "</div>";
+  // Part 2
+  const p2 = S.part2;
+  html += '<div class="card"><h3>Part 2 — Long turn</h3>'
+    + "<p><strong>" + esc(p2.topic) + "</strong></p>"
+    + "<p>" + esc(p2.instructions) + "</p>"
+    + "<ul>" + p2.bullet_points.map(function(b) { return "<li>" + esc(b) + "</li>"; }).join("") + "</ul>"
+    + '<div class="speak-box"><p><strong>Preparation:</strong> <span id="p2-prep">60</span> seconds</p>'
+    + '<button class="btn small" id="btn-p2-prep">Start 1-minute preparation</button> '
+    + '<span id="p2-prep-status" class="muted"></span></div>'
+    + speakBlock("p2", "Your talk (up to 2 minutes)", "Speak for up to 2 minutes about the topic above.", state.speaking.part2)
+    + "</div>";
+  // Part 3
+  html += '<div class="card"><h3>Part 3 — Two-way discussion (about 5 minutes)</h3>';
+  S.part3.questions.forEach(function(q, i) {
+    html += speakBlock("p3-" + i, "Question " + q.number, q.prompt, state.speaking.part3[i] || { transcript: "", duration: 0 });
+  });
+  html += "</div>";
+  html += '<div class="card">' + navButtons(true) + "</div>";
+  el("section-body").innerHTML = html;
+  // wire speak blocks
+  document.querySelectorAll("[data-speak]").forEach(function(box) { wireSpeakBox(box); });
+  // Part 2 prep timer
+  let prepLeft = 60, prepId = null;
+  el("btn-p2-prep").addEventListener("click", function() {
+    el("btn-p2-prep").disabled = true;
+    el("p2-prep-status").textContent = "Prepare your talk...";
+    prepId = setInterval(function() {
+      prepLeft--;
+      el("p2-prep").textContent = prepLeft;
+      if (prepLeft <= 0) {
+        clearInterval(prepId);
+        el("p2-prep-status").textContent = "Preparation time is over — start your talk now.";
+      }
+    }, 1000);
+  });
+  el("btn-next").addEventListener("click", function() { finishTest(); });
+}
+
+function speakBlock(id, label, prompt, saved) {
+  return '<div class="speak-box" data-speak="' + id + '">'
+    + "<p><strong>" + esc(label) + ".</strong> " + esc(prompt) + "</p>"
+    + '<button class="btn small" data-act="record">Record</button> '
+    + '<button class="btn small secondary" data-act="stop" disabled>Stop</button> '
+    + '<span data-role="status" class="muted"></span>'
+    + '<p class="muted"><span data-role="dur">0</span> seconds recorded &middot; <span data-role="words">' + wordCount(saved.transcript) + "</span> words transcribed</p>"
+    + '<textarea class="transcript" data-role="transcript" placeholder="Your words will appear here as you speak. You can also type your answer.">' + esc(saved.transcript || "") + "</textarea>"
+    + "</div>";
+}
+
+function wireSpeakBox(box) {
+  const id = box.getAttribute("data-speak");
+  const recBtn = box.querySelector('[data-act="record"]');
+  const stopBtn = box.querySelector('[data-act="stop"]');
+  const statusEl = box.querySelector('[data-role="status"]');
+  const durEl = box.querySelector('[data-role="dur"]');
+  const wordsEl = box.querySelector('[data-role="words"]');
+  const ta = box.querySelector('[data-role="transcript"]');
+  let recog = null, seconds = 0, tick = null;
+
+  function save() {
+    const entry = { transcript: ta.value, duration: seconds };
+    if (id === "p2") state.speaking.part2 = entry;
+    else if (id.indexOf("p1-") === 0) state.speaking.part1[parseInt(id.slice(3), 10)] = entry;
+    else if (id.indexOf("p3-") === 0) state.speaking.part3[parseInt(id.slice(3), 10)] = entry;
+    wordsEl.textContent = wordCount(ta.value);
+  }
+  ta.addEventListener("input", save);
+  // restore saved duration
+  if (id === "p2") seconds = state.speaking.part2.duration || 0;
+  else if (id.indexOf("p1-") === 0) seconds = (state.speaking.part1[parseInt(id.slice(3), 10)] || {}).duration || 0;
+  else if (id.indexOf("p3-") === 0) seconds = (state.speaking.part3[parseInt(id.slice(3), 10)] || {}).duration || 0;
+  durEl.textContent = seconds;
+
+  recBtn.addEventListener("click", async function() {
+    recBtn.disabled = true; stopBtn.disabled = false;
+    statusEl.innerHTML = '<span class="rec-ind"></span>Recording... speak now.';
+    seconds = 0; durEl.textContent = "0";
+    tick = setInterval(function() { seconds++; durEl.textContent = seconds; }, 1000);
+    // live transcription
+    if (recogSupported) {
+      try {
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        recog = new SR();
+        recog.lang = "en-US"; recog.continuous = true; recog.interimResults = true;
+        recog.onresult = function(e) {
+          let finalText = "";
+          for (let i = e.resultIndex; i < e.results.length; i++) {
+            if (e.results[i].isFinal) finalText += e.results[i][0].transcript + " ";
+          }
+          if (finalText) { ta.value = (ta.value ? ta.value + " " : "") + finalText.trim(); save(); }
+        };
+        recog.onerror = function() { statusEl.textContent = "Transcription is not available — please type your answer."; };
+        recog.start();
+      } catch (err) { statusEl.textContent = "Transcription is not available — please type your answer."; }
+    }
+    // microphone recording (for duration and to show the mic is live)
+    try {
+      recStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      mediaRecorder = new MediaRecorder(recStream);
+      mediaRecorder.start();
+    } catch (err) {
+      statusEl.textContent = "Microphone not available — please type your answer instead.";
+    }
+  });
+  stopBtn.addEventListener("click", function() {
+    clearInterval(tick);
+    if (recog) { try { recog.stop(); } catch (e) {} recog = null; }
+    if (mediaRecorder && mediaRecorder.state !== "inactive") { try { mediaRecorder.stop(); } catch (e) {} }
+    if (recStream) { recStream.getTracks().forEach(function(t) { t.stop(); }); recStream = null; }
+    recBtn.disabled = false; stopBtn.disabled = true;
+    statusEl.textContent = "Stopped. " + seconds + " seconds recorded.";
+    save();
+  });
+}
+
+/* ================= SCORING ================= */
+function estimateWriting(text, minWords) {
+  const words = wordCount(text);
+  if (words === 0) return null;
+  const lower = String(text).toLowerCase();
+  const linking = ["however", "therefore", "moreover", "furthermore", "in addition", "on the other hand", "in conclusion", "firstly", "secondly", "for example", "for instance", "in contrast", "as a result", "despite", "although", "nevertheless", "overall", "in my opinion"];
+  const found = linking.filter(function(w) { return lower.indexOf(w) !== -1; }).length;
+  const sentences = String(text).split(/[.!?]+/).filter(function(s) { return s.trim().length > 3; }).length;
+  let band = 4.5;
+  if (words >= minWords) band += 1.0;
+  else if (words >= minWords * 0.6) band += 0.5;
+  if (found >= 4) band += 0.5; else if (found >= 2) band += 0.25;
+  if (sentences >= 8) band += 0.5;
+  return Math.min(7.5, roundHalf(band));
+}
+function estimateSpeaking() {
+  let words = 0, answers = 0;
+  state.speaking.part1.forEach(function(a) { if (a && a.transcript) { words += wordCount(a.transcript); answers++; } });
+  state.speaking.part3.forEach(function(a) { if (a && a.transcript) { words += wordCount(a.transcript); answers++; } });
+  if (state.speaking.part2.transcript) { words += wordCount(state.speaking.part2.transcript); answers++; }
+  if (words === 0) return null;
+  let band = 4.5;
+  if (words >= 400) band += 1.0;
+  else if (words >= 200) band += 0.5;
+  if (answers >= 12) band += 0.5;
+  return Math.min(7.5, roundHalf(band));
+}
+
+function computeResults() {
+  let lRaw = 0, rRaw = 0;
+  const lDetail = [], rDetail = [];
+  DATA.listening.sections.forEach(function(sec) {
+    sec.questions.forEach(function(q) {
+      const ok = checkQuestion(state.answers.listening[q.number], q);
+      if (ok) lRaw++;
+      lDetail.push({ number: q.number, user: state.answers.listening[q.number] || "", answer: q.answer, ok: ok });
+    });
+  });
+  DATA.reading.passages.forEach(function(p) {
+    p.questions.forEach(function(q) {
+      const ok = checkQuestion(state.answers.reading[q.number], q);
+      if (ok) rRaw++;
+      rDetail.push({ number: q.number, user: state.answers.reading[q.number] || "", answer: q.answer, ok: ok });
+    });
+  });
+  const lBand = bandFromRaw(lRaw, LISTENING_BAND);
+  const rBand = bandFromRaw(rRaw, READING_BAND);
+  const w1 = estimateWriting(state.writing.task1, 150);
+  const w2 = estimateWriting(state.writing.task2, 250);
+  const wBand = (w1 == null && w2 == null) ? null : roundHalf(((w1 == null ? w2 : w1) + (w2 == null ? w1 : w2)) / 2);
+  const sBand = estimateSpeaking();
+  const bands = [lBand, rBand, wBand, sBand].filter(function(b) { return b != null; });
+  const overall = bands.length ? roundHalf(bands.reduce(function(a, b) { return a + b; }, 0) / bands.length) : 0;
+  return {
+    listeningRaw: lRaw, listeningBand: lBand, readingRaw: rRaw, readingBand: rBand,
+    writingBand: wBand, writingTask1Words: wordCount(state.writing.task1), writingTask2Words: wordCount(state.writing.task2),
+    speakingBand: sBand, overall: overall, lDetail: lDetail, rDetail: rDetail
+  };
+}
+
+function finishTest() {
+  clearInterval(state.timerId);
+  state.results = computeResults();
+  el("screen-test").classList.add("hidden");
+  el("screen-results").classList.remove("hidden");
+  renderResults();
+  window.scrollTo(0, 0);
+}
+
+function bandCell(b) { return b == null ? "— (not attempted)" : b.toFixed(1); }
+
+function renderResults() {
+  const r = state.results;
+  el("results-summary").innerHTML =
+    "<h2>Your estimated results</h2>"
+    + '<p>Overall estimated band: <span class="big-band">' + r.overall.toFixed(1) + "</span></p>"
+    + '<p class="muted">Average of the four section bands, rounded to the nearest 0.5. Writing and Speaking are estimates — your teacher will confirm them.</p>'
+    + '<table class="score-table"><tr><th>Section</th><th>Raw score</th><th>Band</th></tr>'
+    + "<tr><td>Listening</td><td>" + r.listeningRaw + " / 40</td><td>" + r.listeningBand.toFixed(1) + "</td></tr>"
+    + "<tr><td>Reading</td><td>" + r.readingRaw + " / 40</td><td>" + r.readingBand.toFixed(1) + "</td></tr>"
+    + "<tr><td>Writing (estimated)</td><td>Task 1: " + r.writingTask1Words + " words &middot; Task 2: " + r.writingTask2Words + " words</td><td>" + bandCell(r.writingBand) + "</td></tr>"
+    + "<tr><td>Speaking (estimated)</td><td>transcripts sent to your teacher</td><td>" + bandCell(r.speakingBand) + "</td></tr></table>";
+  function reviewRows(detail) {
+    return detail.map(function(d) {
+      return '<div class="row"><strong>Q' + d.number + ".</strong> Your answer: " + (d.user ? esc(d.user) : "<em>(no answer)</em>")
+        + " &mdash; Correct answer: <strong>" + esc(d.answer) + "</strong> "
+        + (d.ok ? '<span class="correct">Correct</span>' : '<span class="wrong">Incorrect</span>') + "</div>";
+    }).join("");
+  }
+  el("results-review").innerHTML =
+    "<h3>Listening</h3><div class=\"review\">" + reviewRows(r.lDetail) + "</div>"
+    + "<h3>Reading</h3><div class=\"review\">" + reviewRows(r.rDetail) + "</div>";
+  let ws = "<h3>Writing — Task 1 (" + r.writingTask1Words + " words)</h3><p>" + esc(state.writing.task1 || "(no answer)").replace(/\n/g, "<br>") + "</p>"
+    + "<h3>Writing — Task 2 (" + r.writingTask2Words + " words)</h3><p>" + esc(state.writing.task2 || "(no answer)").replace(/\n/g, "<br>") + "</p>"
+    + "<h3>Speaking transcripts</h3>";
+  DATA.speaking.part1.questions.forEach(function(q, i) {
+    const a = state.speaking.part1[i] || {};
+    ws += "<p><strong>Part 1, Q" + q.number + ":</strong> " + esc(q.prompt) + "<br>" + esc(a.transcript || "(no answer)") + " <span class=\"muted\">(" + (a.duration || 0) + "s)</span></p>";
+  });
+  ws += "<p><strong>Part 2:</strong> " + esc(DATA.speaking.part2.topic) + "<br>" + esc(state.speaking.part2.transcript || "(no answer)") + ' <span class="muted">(' + (state.speaking.part2.duration || 0) + "s)</span></p>";
+  DATA.speaking.part3.questions.forEach(function(q, i) {
+    const a = state.speaking.part3[i] || {};
+    ws += "<p><strong>Part 3, Q" + q.number + ":</strong> " + esc(q.prompt) + "<br>" + esc(a.transcript || "(no answer)") + " <span class=\"muted\">(" + (a.duration || 0) + "s)</span></p>";
+  });
+  el("results-ws").innerHTML = ws;
+}
+
+/* ================= SEND TO TEACHER (Web3Forms) ================= */
+el("btn-send").addEventListener("click", async function() {
+  const r = state.results;
+  const btn = el("btn-send");
+  const status = el("send-status");
+  btn.disabled = true;
+  status.textContent = "Sending...";
+  function qaText(detail) {
+    return detail.map(function(d) { return "Q" + d.number + ": " + (d.user || "(no answer)") + " | correct: " + d.answer + " | " + (d.ok ? "correct" : "incorrect"); }).join("\n");
+  }
+  const speakingText = [];
+  DATA.speaking.part1.questions.forEach(function(q, i) {
+    const a = state.speaking.part1[i] || {};
+    speakingText.push("Part 1 Q" + q.number + " (" + q.prompt + "): " + (a.transcript || "(no answer)") + " [" + (a.duration || 0) + "s, " + wordCount(a.transcript || "") + " words]");
+  });
+  speakingText.push("Part 2 (" + DATA.speaking.part2.topic + "): " + (state.speaking.part2.transcript || "(no answer)") + " [" + (state.speaking.part2.duration || 0) + "s, " + wordCount(state.speaking.part2.transcript || "") + " words]");
+  DATA.speaking.part3.questions.forEach(function(q, i) {
+    const a = state.speaking.part3[i] || {};
+    speakingText.push("Part 3 Q" + q.number + " (" + q.prompt + "): " + (a.transcript || "(no answer)") + " [" + (a.duration || 0) + "s, " + wordCount(a.transcript || "") + " words]");
+  });
+  const payload = {
+    access_key: "952fbf8b-9ca1-4903-9f41-460d1cfdb8b1",
+    subject: "IELTS Practice Test results - " + state.name,
+    from_name: state.name,
+    email: state.email,
+    student_name: state.name,
+    student_email: state.email,
+    listening_raw: r.listeningRaw + " / 40",
+    listening_band: r.listeningBand.toFixed(1),
+    reading_raw: r.readingRaw + " / 40",
+    reading_band: r.readingBand.toFixed(1),
+    writing_estimated_band: r.writingBand == null ? "not attempted" : r.writingBand.toFixed(1),
+    writing_task1_words: r.writingTask1Words,
+    writing_task1_text: state.writing.task1,
+    writing_task2_words: r.writingTask2Words,
+    writing_task2_text: state.writing.task2,
+    speaking_estimated_band: r.speakingBand == null ? "not attempted" : r.speakingBand.toFixed(1),
+    speaking_transcripts: speakingText.join("\n"),
+    overall_estimated_band: r.overall.toFixed(1),
+    listening_answers: qaText(r.lDetail),
+    reading_answers: qaText(r.rDetail),
+    message: "IELTS Academic Practice Test (estimated band)\n"
+      + "Student: " + state.name + " (" + state.email + ")\n"
+      + "Listening: " + r.listeningRaw + "/40, band " + r.listeningBand.toFixed(1) + "\n"
+      + "Reading: " + r.readingRaw + "/40, band " + r.readingBand.toFixed(1) + "\n"
+      + "Writing (estimated): band " + bandCell(r.writingBand) + " — Task 1: " + r.writingTask1Words + " words, Task 2: " + r.writingTask2Words + " words\n"
+      + "Speaking (estimated): band " + bandCell(r.speakingBand) + "\n"
+      + "Overall estimated band: " + r.overall.toFixed(1) + "\n\n"
+      + "WRITING TASK 1:\n" + (state.writing.task1 || "(no answer)") + "\n\n"
+      + "WRITING TASK 2:\n" + (state.writing.task2 || "(no answer)") + "\n\n"
+      + "SPEAKING:\n" + speakingText.join("\n") + "\n\n"
+      + "LISTENING ANSWERS:\n" + qaText(r.lDetail) + "\n\n"
+      + "READING ANSWERS:\n" + qaText(r.rDetail)
+  };
+  try {
+    const res = await fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    const data = await res.json();
+    if (data.success) {
+      state.sent = true;
+      status.innerHTML = '<span class="correct">Sent! Your teacher has received your results.</span>';
+    } else {
+      throw new Error(data.message || "send failed");
+    }
+  } catch (err) {
+    btn.disabled = false;
+    status.innerHTML = '<span class="wrong">Could not send. Please check your connection and try again.</span>';
+  }
+});
+</script>
+</body>
+</html>
