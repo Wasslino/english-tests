@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TOEFL iBT — Practice Test (Estimated Score)</title>
+<style>html.et-auth-pending body { visibility: hidden; }</style>
+<script>document.documentElement.classList.add("et-auth-pending");</script>
 <style>
   * { box-sizing: border-box; }
   body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f1f5f9; color: #1e293b; line-height: 1.55; }
@@ -761,6 +763,8 @@ el("btn-send").addEventListener("click", async function() {
     email: state.email,
     student_name: state.name,
     student_email: state.email,
+    account_name: (window.__etAccount && window.__etAccount.name) || "",
+    account_email: (window.__etAccount && window.__etAccount.email) || "",
     reading_raw: r.readingRaw + " / 22",
     reading_scaled: r.readingScaled + " / 30",
     listening_raw: r.listeningRaw + " / 28",
@@ -807,5 +811,6 @@ el("btn-send").addEventListener("click", async function() {
   }
 });
 </script>
+<script type="module" src="../assets/auth-guard.js"></script>
 </body>
 </html>
