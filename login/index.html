@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign in — English Practice Tests</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f1f5f9; color: #1e293b; line-height: 1.55; }
+  header { background: #334155; color: #fff; padding: 24px 16px; text-align: center; }
+  header h1 { margin: 0 0 6px; font-size: 1.5rem; }
+  header p { margin: 0; color: #cbd5e1; }
+  .wrap { max-width: 440px; margin: 0 auto; padding: 20px 16px 40px; }
+  .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 22px; }
+  .tabs { display: flex; gap: 8px; margin-bottom: 18px; }
+  .tab { flex: 1; font: inherit; font-weight: 600; padding: 10px; border-radius: 8px; border: 1px solid #cbd5e1; background: #f8fafc; color: #475569; cursor: pointer; }
+  .tab.active { background: #334155; border-color: #334155; color: #fff; }
+  label { display: block; font-weight: 600; margin: 14px 0 6px; }
+  input { width: 100%; padding: 11px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 1rem; font-family: inherit; }
+  .btn { display: block; width: 100%; text-align: center; border: 0; border-radius: 8px; padding: 13px 22px; font-size: 1.05rem; font-weight: 600; cursor: pointer; font-family: inherit; }
+  .btn-primary { background: #334155; color: #fff; margin-top: 20px; }
+  .btn-primary:hover { opacity: 0.92; }
+  .btn-google { background: #fff; color: #1e293b; border: 1px solid #cbd5e1; margin-top: 12px; }
+  .btn-google:hover { background: #f8fafc; }
+  .btn:disabled { opacity: 0.55; cursor: default; }
+  .or { text-align: center; color: #94a3b8; margin: 16px 0 4px; font-size: 0.9rem; }
+  .link-btn { background: none; border: 0; color: #334155; font: inherit; font-size: 0.95rem; text-decoration: underline; cursor: pointer; padding: 0; margin-top: 14px; }
+  .msg { display: none; border-radius: 8px; padding: 12px 14px; margin-bottom: 16px; font-size: 0.95rem; }
+  .msg.show { display: block; }
+  .msg-error { background: #fef2f2; color: #991b1b; border: 1px solid #fca5a5; }
+  .msg-ok { background: #f0fdf4; color: #166534; border: 1px solid #86efac; }
+  .note { text-align: center; color: #64748b; font-size: 0.9rem; margin-top: 18px; }
+  .back { display: block; text-align: center; margin-top: 16px; color: #334155; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<header>
+  <h1>English Practice Tests</h1>
+  <p>Sign in to start your IELTS or TOEFL practice test</p>
+</header>
+<div class="wrap">
+  <div class="card">
+    <div id="msg" class="msg" role="alert"></div>
+    <div class="tabs">
+      <button type="button" class="tab active" id="tab-signin">Sign in</button>
+      <button type="button" class="tab" id="tab-register">Create free account</button>
+    </div>
+
+    <form id="form-signin" novalidate>
+      <label for="signin-email">Email</label>
+      <input type="email" id="signin-email" autocomplete="email" placeholder="e.g. sara@example.com">
+      <label for="signin-password">Password</label>
+      <input type="password" id="signin-password" autocomplete="current-password">
+      <button type="submit" class="btn btn-primary" id="btn-signin">Sign in</button>
+      <button type="button" class="link-btn" id="btn-forgot">Forgot your password?</button>
+    </form>
+
+    <form id="form-register" class="hidden" novalidate>
+      <label for="register-name">Your full name</label>
+      <input type="text" id="register-name" autocomplete="name" placeholder="e.g. Sara Ahmed">
+      <label for="register-email">Email</label>
+      <input type="email" id="register-email" autocomplete="email" placeholder="e.g. sara@example.com">
+      <label for="register-password">Choose a password</label>
+      <input type="password" id="register-password" autocomplete="new-password">
+      <button type="submit" class="btn btn-primary" id="btn-register">Create my free account</button>
+    </form>
+
+    <p class="or">or</p>
+    <button type="button" class="btn btn-google" id="btn-google">Continue with Google</button>
+  </div>
+  <p class="note">Your account is free. It lets your teacher know who took the test and send you your Writing and Speaking marks.</p>
+  <a class="back" href="../">&larr; Back to the tests</a>
+</div>
+
+<script type="module">
+  import { auth, googleProvider, safeReturn, returnUrl, firstAuthState } from "../assets/auth-guard.js";
+  import {
+    signInWithEmailAndPassword,
+    createUserWithEmailAndPassword,
+    updateProfile,
+    signInWithPopup,
+    sendPasswordResetEmail,
+  } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+  const params = new URLSearchParams(window.location.search);
+  const ret = safeReturn(params.get("return") || "");
+  const destination = returnUrl(ret);
+
+  const msg = document.getElementById("msg");
+  function showMsg(text, ok) {
+    msg.textContent = text;
+    msg.className = "msg show " + (ok ? "msg-ok" : "msg-error");
+  }
+  function hideMsg() { msg.className = "msg"; msg.textContent = ""; }
+
+  // Already signed in? Go straight to the requested test.
+  firstAuthState().then((user) => {
+    if (user) window.location.replace(destination);
+  });
+
+  const tabSignin = document.getElementById("tab-signin");
+  const tabRegister = document.getElementById("tab-register");
+  const formSignin = document.getElementById("form-signin");
+  const formRegister = document.getElementById("form-register");
+  function showTab(register) {
+    tabSignin.classList.toggle("active", !register);
+    tabRegister.classList.toggle("active", register);
+    formSignin.classList.toggle("hidden", register);
+    formRegister.classList.toggle("hidden", !register);
+    hideMsg();
+  }
+  tabSignin.addEventListener("click", () => showTab(false));
+  tabRegister.addEventListener("click", () => showTab(true));
+
+  const ERRORS = {
+    "auth/invalid-email": "This email address is not valid. Please check it and try again.",
+    "auth/user-not-found": "There is no account with this email. Create your free account with the “Create free account” tab.",
+    "auth/wrong-password": "Wrong password. Try again, or click “Forgot your password?”",
+    "auth/invalid-credential": "Email or password is incorrect. Please check and try again.",
+    "auth/email-already-in-use": "An account already exists with this email. Sign in with the “Sign in” tab.",
+    "auth/weak-password": "Password is too short: it needs at least 6 characters.",
+    "auth/too-many-requests": "Too many tries. Please wait a few minutes, then try again.",
+    "auth/network-request-failed": "No internet connection. Please check your connection and try again.",
+    "auth/popup-closed-by-user": "The Google window was closed before finishing. Try again when you are ready.",
+    "auth/popup-blocked": "Your browser blocked the Google window. Allow pop-ups for this site, then try again.",
+    "auth/account-exists-with-different-credential": "An account already exists with this email, but with a password. Sign in with your email and password.",
+    "auth/operation-not-allowed": "This sign-in method is not activated yet. Please try email and password.",
+    "auth/unauthorized-domain": "Google sign-in is not authorised on this site address. Please try email and password.",
+  };
+  function errorText(error) {
+    return ERRORS[error && error.code] || "Something went wrong. Please try again in a moment.";
+  }
+
+  function busy(button, on, label) {
+    button.disabled = on;
+    if (label) button.textContent = label;
+  }
+
+  formSignin.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    hideMsg();
+    const email = document.getElementById("signin-email").value.trim();
+    const password = document.getElementById("signin-password").value;
+    if (!email || !password) { showMsg("Please enter your email and your password."); return; }
+    const btn = document.getElementById("btn-signin");
+    busy(btn, true, "Signing in…");
+    try {
+      await signInWithEmailAndPassword(auth, email, password);
+      window.location.replace(destination);
+    } catch (error) {
+      busy(btn, false, "Sign in");
+      showMsg(errorText(error));
+    }
+  });
+
+  formRegister.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    hideMsg();
+    const name = document.getElementById("register-name").value.trim();
+    const email = document.getElementById("register-email").value.trim();
+    const password = document.getElementById("register-password").value;
+    if (!name) { showMsg("Please enter your full name."); return; }
+    if (!email || !password) { showMsg("Please enter your email and choose a password."); return; }
+    const btn = document.getElementById("btn-register");
+    busy(btn, true, "Creating your account…");
+    try {
+      const credential = await createUserWithEmailAndPassword(auth, email, password);
+      try { await updateProfile(credential.user, { displayName: name }); } catch { /* name is a bonus, account exists */ }
+      window.location.replace(destination);
+    } catch (error) {
+      busy(btn, false, "Create my free account");
+      showMsg(errorText(error));
+    }
+  });
+
+  document.getElementById("btn-google").addEventListener("click", async () => {
+    hideMsg();
+    const btn = document.getElementById("btn-google");
+    busy(btn, true, "Opening Google…");
+    try {
+      await signInWithPopup(auth, googleProvider);
+      window.location.replace(destination);
+    } catch (error) {
+      busy(btn, false, "Continue with Google");
+      showMsg(errorText(error));
+    }
+  });
+
+  document.getElementById("btn-forgot").addEventListener("click", async () => {
+    hideMsg();
+    const email = document.getElementById("signin-email").value.trim();
+    if (!email) { showMsg("Write your email above first, then click “Forgot your password?” again."); return; }
+    try {
+      await sendPasswordResetEmail(auth, email);
+      showMsg("We sent you an email to choose a new password. Check your inbox (and spam folder).", true);
+    } catch (error) {
+      showMsg(errorText(error));
+    }
+  });
+</script>
+</body>
+</html>
